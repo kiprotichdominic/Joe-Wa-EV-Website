@@ -1,0 +1,79 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+.yarn/*
+
+# next.js / build output
+.next
+out
+build
+dist
+*.tsbuildinfo
+next-env.d.ts
+
+# testing
+coverage
+playwright-report
+test-results
+
+# env files (keep the example)
+.env
+.env*
+!.env.example
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# deployment
+.vercel
+.netlify
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# local tooling
+.claude/settings.local.json
+graphify-out
+.cache
+.eslintcache
+
+# build caches
+.turbo
+.swc
+.vercel/output
+
+# secrets / keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials*.json
+service-account*.json
+
+# raw media sources (only optimized files in public/ get committed)
+*.mov
+*.MOV
+*.psd
+*.ai
+*.fig
+*.sketch
+media-src/
+
+# misc
+*.log
+*.tmp
+*.bak
+*.orig
+*~
+.history

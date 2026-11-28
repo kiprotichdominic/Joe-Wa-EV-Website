@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Brand tokens, taken from the Joe Wa EV logo. Logo green is a fill (with black
+   text) or text on black, never text on white: use forest for that. */
+@theme {
+  --color-night: #000000;
+  --color-night-line: #1e211e;
+  --color-volt: #7bd211;
+  --color-volt-hover: #6cbf0b;
+  --color-forest: #2e7d0a;
+  --color-forest-hover: #246408;
+  --color-tint: #edf7e3;
+  --color-paper: #f4f5f1;
+  --color-line: #e0e3dc;
+  --color-field: #cfd3cb;
+  --color-ink: #111814;
+  --color-ink-soft: #3d4641;
+  --color-muted: #5a635e;
+  --color-on-night: #c9cdc8;
+  --color-on-night-soft: #9ea59d;
+  --color-ok: #1f6b47;
+  --color-ok-bg: #e3f4ea;
+  --color-bad: #a23a23;
+
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-volt);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+}
+
+@utility highlight {
+  background: linear-gradient(transparent 62%, var(--color-volt) 62%, var(--color-volt) 92%, transparent 92%);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
