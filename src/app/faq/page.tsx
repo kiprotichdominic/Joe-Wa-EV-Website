@@ -29,7 +29,7 @@ export default function FaqPage() {
       <CtaBand
         title="Still unsure?"
         body="Ask us on WhatsApp. A person answers."
-        primary={{ href: "/drive#apply", label: "Apply to drive" }}
+        primary={{ href: "/lease-a-vehicle#apply", label: "Apply to drive" }}
         whatsappText="Hi Joe Wa EV, I have a question."
       />
     </>

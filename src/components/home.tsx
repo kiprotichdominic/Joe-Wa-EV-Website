@@ -1,7 +1,7 @@
-import { ArrowRight, BatteryCharging, CalendarCheck, Car, Headset, KeyRound, Smartphone, Zap } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight, CalendarCheck, Car, Headset, KeyRound, Smartphone } from "lucide-react";
 import Link from "next/link";
 
+import { PlanCard } from "@/components/plan-card";
 import { Container, buttonClass } from "@/components/ui";
 import { kes, plans } from "@/lib/content";
 import { rtoPlans } from "@/lib/rent-to-own";
@@ -32,7 +32,7 @@ export function HeroBenefits() {
 }
 
 const features = [
-  { icon: Car, title: "Lease", body: "Drive for Uber and Bolt", href: "/drive" },
+  { icon: Car, title: "Lease", body: "Drive for Uber and Bolt", href: "/lease-a-vehicle" },
   { icon: KeyRound, title: "Lease to own", body: "The car becomes yours", href: "/rent-to-own" },
   { icon: Smartphone, title: "Pay by M-Pesa", body: "SMS receipt every time", href: "/how-it-works" },
   { icon: Headset, title: "Driver support", body: site.hours, href: "/contact" },
@@ -62,76 +62,41 @@ export function FeatureStrip() {
   );
 }
 
-// One card per charger plan, with lease and lease-to-own prices side by side.
+// One card per car, with lease and lease-to-own prices together.
 export function CarPlans() {
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2">
       {plans.map((plan) => {
         const rto = rtoPlans.find((p) => p.id === plan.id);
-        const fast = plan.charger === "Fast";
         return (
-          <article key={plan.id} className="flex flex-col overflow-hidden rounded-[28px] border border-line bg-white sm:flex-row">
-            <div className={`relative flex shrink-0 flex-col justify-between gap-6 overflow-hidden p-7 sm:w-[44%] ${fast ? "bg-night text-white" : "bg-tint"}`}>
-              <Zap
-                className={`absolute -right-8 -bottom-8 size-40 ${fast ? "text-volt/15" : "text-forest/10"}`}
-                fill="currentColor"
-                strokeWidth={0}
-                aria-hidden
-              />
-              <span className={`relative self-start rounded-full px-3 py-1.5 text-[13px] font-semibold ${fast ? "bg-volt text-night" : "bg-forest text-white"}`}>
-                {plan.model}
-              </span>
-              {plan.image && (
-                <div className="relative flex items-center justify-center rounded-2xl bg-white p-3">
-                  <Image src={plan.image} alt={`${plan.model} electric car`} width={188} height={128} className="h-auto w-full max-w-[220px]" />
-                </div>
-              )}
-              {plan.rangeKm && (
-                <div className="relative">
-                  <div className="display tabular text-[64px] leading-none">{plan.rangeKm}</div>
-                  <div className={`text-[15px] ${fast ? "text-on-night" : "text-ink-soft"}`}>km on a full charge</div>
-                </div>
-              )}
-            </div>
-            <div className="flex flex-1 flex-col gap-5 p-7">
-              <h3 className="sr-only">{plan.model}, {plan.name.toLowerCase()} plan</h3>
-              <dl className="flex flex-col gap-4">
-                <PriceRow label="Lease" rate={plan.rate} deposit={plan.deposit} />
-                {rto && <PriceRow label="Lease to own" rate={rto.rate} deposit={rto.deposit} />}
-                <div className="text-[15px] text-ink-soft">
-                  <dt className="sr-only">Charger</dt>
-                  <dd className="flex items-center gap-2">
-                    <BatteryCharging className="size-[18px] text-forest" aria-hidden />
-                    {plan.charger} charger
-                  </dd>
-                </div>
-              </dl>
-              <div className="mt-auto flex flex-wrap gap-2.5">
-                <Link href="/drive#plans" className={buttonClass("forest", "md", "flex-1")}>
+          <PlanCard
+            key={plan.id}
+            plan={plan}
+            subtitle={plan.name}
+            rangeCaption="km on a full charge"
+            price={{ amount: plan.rate, unit: "KES / day", caption: "Lease from" }}
+            rows={[
+              { label: "Lease deposit", value: `KES ${kes(plan.deposit)}` },
+              ...(rto
+                ? [
+                    { label: "Lease to own from", value: `KES ${kes(rto.rate)} / day` },
+                    { label: "Lease to own deposit", value: `KES ${kes(rto.deposit)}` },
+                  ]
+                : []),
+            ]}
+            action={
+              <div className="flex flex-wrap gap-2.5">
+                <Link href="/lease-a-vehicle#plans" className={buttonClass("forest", "md", "flex-1")}>
                   Lease <ArrowRight className="size-4" aria-hidden />
                 </Link>
                 <Link href="/rent-to-own#plans" className={buttonClass("outline", "md", "flex-1")}>
                   Lease to own
                 </Link>
               </div>
-            </div>
-          </article>
+            }
+          />
         );
       })}
-    </div>
-  );
-}
-
-function PriceRow({ label, rate, deposit }: { label: string; rate: number; deposit: number }) {
-  return (
-    <div className="border-b border-line pb-4">
-      <dt className="text-sm text-muted">{label} from</dt>
-      <dd className="flex flex-col gap-0.5">
-        <span className="tabular text-[22px] font-semibold text-ink">
-          KES {kes(rate)} <span className="text-base font-normal text-muted">/ day</span>
-        </span>
-        <span className="tabular text-sm text-muted">KES {kes(deposit)} deposit</span>
-      </dd>
     </div>
   );
 }
@@ -140,26 +105,25 @@ const minRate = Math.min(...plans.map((p) => p.rate));
 const maxRange = Math.max(...plans.map((p) => p.rangeKm ?? 0));
 
 const stats = [
-  { value: `KES ${kes(minRate)}`, label: "Lease from, per day" },
-  { value: `${maxRange} km`, label: "Range on a full charge" },
-  { value: "KES 0", label: "Every Sunday" },
-  { value: "0", label: "Emissions" },
+  { value: `KES ${kes(minRate)}`, label: "a day, from" },
+  { value: `${maxRange} km`, label: "per charge" },
+  { value: "Sundays", label: "free, every week" },
+  { value: "Zero", label: "tailpipe fumes" },
 ];
 
-// Dark band of headline figures, all derived from the plan data.
+// Dark card of headline figures closing the "Why electric" section; derived from the plan data.
 export function StatsBand() {
   return (
-    <section aria-label="At a glance" className="bg-night text-white">
-      <Container>
-        <dl className="grid grid-cols-2 gap-y-10 py-14 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <div key={s.label} className={`flex flex-col-reverse gap-1.5 px-5 ${i % 2 === 1 ? "border-l border-white/15" : ""} ${i > 0 ? "lg:border-l lg:border-white/15" : ""}`}>
-              <dt className="text-[15px] text-on-night">{s.label}</dt>
-              <dd className="display tabular text-[36px] leading-none text-volt sm:text-[44px]">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
-    </section>
+    <dl aria-label="At a glance" className="grid w-full grid-cols-2 overflow-hidden rounded-[28px] bg-night text-white lg:grid-cols-4">
+      {stats.map((s, i) => (
+        <div
+          key={s.label}
+          className={`flex flex-col-reverse gap-2 px-6 py-9 sm:px-8 sm:py-10 ${i % 2 === 1 ? "border-l border-white/10" : ""} ${i > 1 ? "border-t border-white/10 lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+        >
+          <dt className="text-[15px] text-on-night">{s.label}</dt>
+          <dd className="display tabular text-[36px] leading-none text-volt sm:text-[52px]">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

@@ -23,7 +23,7 @@ export default function AboutPage() {
       <Container className="flex flex-col gap-5 pt-16 pb-16 sm:pt-20">
         <Eyebrow>About Joe Wa EV</Eyebrow>
         <h1 className="display max-w-[900px] text-[52px] leading-[0.95] sm:text-[80px]">
-          Umeme bila stress. <span className="highlight">For drivers and investors alike.</span>
+          Electric cars for Nairobi. <span className="highlight">For drivers and investors alike.</span>
         </h1>
         <p className="max-w-[680px] text-lg leading-relaxed text-ink-soft">
           Joe Wa EV leases electric cars to ride-hailing drivers in Nairobi, by the day. Kenyan investors fund the cars, and we run everything in between:
@@ -59,7 +59,7 @@ export default function AboutPage() {
       <CtaBand
         title="Ride with us."
         body="Drive an EV, or fund one."
-        primary={{ href: "/drive", label: "See driver plans" }}
+        primary={{ href: "/lease-a-vehicle", label: "See driver plans" }}
         whatsappText="Hi Joe Wa EV, I have a question."
       />
     </>

@@ -1,51 +1,35 @@
-import { ArrowRight, MessageCircle, Zap } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 import Link from "next/link";
 
 import { Container, buttonClass } from "@/components/ui";
 import { VideoCard } from "@/components/video-card";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { type Step } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
 
-// Hero visual: the Joe Wa EV video on a black panel, with the product itself
-// (a driver's paid-up card) floating beside it.
+// Hero visual: two Joe Wa EV videos, the second set lower.
+// Phones get one, as two would be too narrow to watch.
 export function HeroVisual() {
   return (
-    <div className="relative">
-      <div className="relative flex justify-center overflow-hidden rounded-[28px] bg-night py-8 sm:py-10">
-        <Zap className="absolute -top-10 -right-10 size-[340px] text-volt/10" fill="currentColor" strokeWidth={0} aria-hidden />
-        <div aria-hidden className="absolute inset-x-0 bottom-16 flex flex-col gap-3 opacity-80">
-          <span className="ml-[18%] h-[3px] w-[60%] rounded-full bg-gradient-to-r from-transparent to-volt" />
-          <span className="ml-[30%] h-[3px] w-[55%] rounded-full bg-gradient-to-r from-transparent to-volt/70" />
-          <span className="ml-[10%] h-[3px] w-[45%] rounded-full bg-gradient-to-r from-transparent to-volt/40" />
-        </div>
-        <VideoCard
-          preview="/hero-preview.mp4"
-          full="/joe_wa_ev_video.mp4"
-          poster="/hero-poster.jpg"
-          label="Joe Wa EV introduces its electric cars"
-          name="hero"
-          className="relative w-[260px] border-4 border-white/10 sm:w-[300px]"
-        />
-        <div className="absolute top-6 right-6 hidden rounded-2xl bg-volt px-4 py-3 text-night sm:block">
-          <div className="text-[13px] font-medium">Sunday</div>
-          <div className="display text-2xl leading-tight">KES 0</div>
-        </div>
-      </div>
-      <div className="absolute bottom-[120px] -left-2 hidden w-[230px] flex-col gap-3 rounded-[20px] bg-white p-5 shadow-[0_18px_40px_rgba(0,0,0,0.22)] sm:flex sm:-left-7">
-        <div className="flex items-center justify-between">
-          <span className="text-[13px] text-muted">KDT 507K</span>
-          <span className="rounded-full bg-ok-bg px-2.5 py-1 text-xs font-semibold text-ok">Paid up</span>
-        </div>
-        <div>
-          <div className="text-[13px] text-muted">Paid up to</div>
-          <div className="display text-[28px] leading-tight">Sat 5 Dec</div>
-        </div>
-        <div className="h-px bg-line" />
-        <div className="flex justify-between text-sm">
-          <span className="text-muted">Balance</span>
-          <span className="tabular font-semibold">KES 0</span>
-        </div>
-      </div>
+    <div className="flex items-start justify-center gap-4 sm:gap-6">
+      <VideoCard
+        preview="/hero-preview.mp4"
+        full="/joe_wa_ev_video.mp4"
+        poster="/hero-poster.jpg"
+        label="Joe Wa EV introduces its electric cars"
+        name="hero"
+        cta="Watch"
+        className="w-[260px] shadow-[0_24px_48px_-20px_rgba(17,24,20,0.45)] sm:w-[230px] lg:w-[220px] xl:w-[260px]"
+      />
+      <VideoCard
+        preview="/fleet-preview.mp4"
+        full="/joe_wa_ev_video_3.mp4"
+        poster="/fleet-poster.jpg"
+        label="A walk along the Joe Wa EV fleet"
+        name="hero-fleet"
+        cta="Watch"
+        className="mt-16 hidden shadow-[0_24px_48px_-20px_rgba(17,24,20,0.45)] sm:block sm:w-[230px] lg:w-[220px] xl:w-[260px]"
+      />
     </div>
   );
 }
@@ -89,7 +73,7 @@ export function CtaBand({
             <ArrowRight className="size-[18px]" aria-hidden />
           </Link>
           <a href={whatsappLink(whatsappText)} target="_blank" rel="noopener noreferrer" className={buttonClass("outline-light", "lg")}>
-            <MessageCircle className="size-5" strokeWidth={1.75} aria-hidden />
+            <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden />
             WhatsApp us
           </a>
         </div>

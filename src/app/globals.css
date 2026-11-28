@@ -12,7 +12,7 @@
   --color-tint: #edf7e3;
   --color-paper: #f4f5f1;
   --color-line: #e0e3dc;
-  --color-field: #cfd3cb;
+  --color-field: #868d83; /* 3.4:1 on white, the minimum for input borders */
   --color-ink: #111814;
   --color-ink-soft: #3d4641;
   --color-muted: #5a635e;
@@ -34,9 +34,14 @@
   body {
     @apply bg-paper text-ink font-sans antialiased;
   }
+  /* Forest on light backgrounds (volt is under 2:1 there); volt on dark ones. */
   :focus-visible {
-    outline: 3px solid var(--color-volt);
+    outline: 3px solid var(--color-forest);
     outline-offset: 2px;
+  }
+  .bg-night :focus-visible,
+  .bg-forest :focus-visible {
+    outline-color: var(--color-volt);
   }
   @media (prefers-reduced-motion: reduce) {
     html {

@@ -1,5 +1,5 @@
 // Rent-to-own campaign page (/rent-to-own), reached mostly by QR code from flyers.
-// Rent-to-own rates and deposits differ from the lease plans on /drive.
+// Rent-to-own rates and deposits differ from the lease plans on /lease-a-vehicle.
 // Swahili should be checked by a native speaker before print runs.
 
 import type { Lang } from "@/components/drive/driver-form-copy";
@@ -20,8 +20,8 @@ export const ownership: {
 
 // The id is the value the Leads API stores as preferred_plan.
 export const rtoPlans: Plan[] = [
-  { id: "Option B", name: "Slow charger", model: "Henry 205", rate: 3000, deposit: 50000, charger: "Slow", rangeKm: 205, current: true },
-  { id: "Fast", name: "Fast charger", model: "Henry 285", rate: 3900, deposit: 50000, charger: "Fast", rangeKm: 285 },
+  { id: "Option B", name: "Slow charger", model: "Henry 205", image: "/cars/henry-205.png", rate: 3000, deposit: 50000, charger: "Slow", rangeKm: 205, current: true },
+  { id: "Fast", name: "Fast charger", model: "Henry 285", image: "/cars/henry-285.png", rate: 3900, deposit: 50000, charger: "Fast", rangeKm: 285 },
 ];
 
 const minRate = Math.min(...rtoPlans.map((p) => p.rate));
@@ -47,9 +47,8 @@ type Copy = {
   plansTitle: string;
   plansNote: string;
   deposit: string;
-  charger: string;
-  range: (km: number) => string;
-  chargerType: Record<"Slow" | "Fast", string>;
+  rangeCaption: string;
+  chargeType: Record<"Slow" | "Fast", string>;
   perDay: string;
   perWeek: string;
   currentOffer: string;
@@ -96,9 +95,8 @@ export const rentToOwnCopy: Record<Lang, Copy> = {
     plansTitle: "Pick the plan that fits you.",
     plansNote: "Rates and deposits are confirmed in your signed contract. Part of the deposit is refundable, as set in your contract.",
     deposit: "Deposit",
-    charger: "Charger",
-    range: (km) => `${km} km per single charge`,
-    chargerType: { Slow: "Slow", Fast: "Fast" },
+    rangeCaption: "km per single charge",
+    chargeType: { Slow: "Slow charge", Fast: "Fast charge" },
     perDay: "KES / day",
     perWeek: "Per week (6 days)",
     currentOffer: "Current offer",
@@ -181,9 +179,8 @@ export const rentToOwnCopy: Record<Lang, Copy> = {
     plansTitle: "Chagua mpango unaokufaa.",
     plansNote: "Bei na amana huthibitishwa kwenye mkataba unaosaini. Sehemu ya amana inarudishwa, kama ilivyoandikwa kwenye mkataba.",
     deposit: "Amana",
-    charger: "Chaja",
-    range: (km) => `Km ${km} kwa chaji moja`,
-    chargerType: { Slow: "Kawaida", Fast: "Haraka" },
+    rangeCaption: "km kwa chaji moja",
+    chargeType: { Slow: "Chaji ya kawaida", Fast: "Chaji ya haraka" },
     perDay: "KES / siku",
     perWeek: "Kwa wiki (siku 6)",
     currentOffer: "Ofa ya sasa",

@@ -1,4 +1,4 @@
-import { IdCard, MessageCircle, ShieldCheck, Smartphone } from "lucide-react";
+import { IdCard, ShieldCheck, Smartphone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -9,13 +9,14 @@ import { PlanProvider } from "@/components/drive/plan-context";
 import { FaqList } from "@/components/faq-list";
 import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
 import { VideoCard } from "@/components/video-card";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { driverFaqs } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Lease a vehicle for Uber and Bolt",
   description: "Lease an electric car in Nairobi from KES 2,900 a day. Sundays free, pay by M-Pesa, no late penalties.",
-  alternates: { canonical: "/drive" },
+  alternates: { canonical: "/lease-a-vehicle" },
 };
 
 const info = [
@@ -124,7 +125,7 @@ export default function DrivePage() {
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 font-semibold text-forest hover:underline"
             >
-              <MessageCircle className="size-5" strokeWidth={1.75} aria-hidden /> Prefer WhatsApp? Message us
+              <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> Prefer WhatsApp? Message us
             </a>
           </div>
           <div className="min-w-0 flex-[1.3_1_520px]">

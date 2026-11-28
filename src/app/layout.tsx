@@ -44,7 +44,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             name: site.name,
-            slogan: site.tagline,
             url: site.url,
             logo: `${site.url}/logo.png`,
             telephone: site.phone,

@@ -1,8 +1,9 @@
-import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container, Eyebrow } from "@/components/ui";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const channels = [
-  { icon: MessageCircle, label: "WhatsApp", value: "Chat with our team", href: whatsappLink("Hi Joe Wa EV, I have a question."), external: true },
+  { icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with our team", href: whatsappLink("Hi Joe Wa EV, I have a question."), external: true },
   { icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
   { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
 ];
@@ -51,7 +52,7 @@ export default function ContactPage() {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <Link href="/drive#apply" className="group flex items-center justify-between gap-4 rounded-3xl bg-night p-8 text-white">
+        <Link href="/lease-a-vehicle#apply" className="group flex items-center justify-between gap-4 rounded-3xl bg-night p-8 text-white">
           <span><span className="block text-sm text-on-night">Want to drive?</span><span className="display text-3xl">Apply to drive</span></span>
           <ArrowRight className="size-6 text-volt transition-transform group-hover:translate-x-1" aria-hidden />
         </Link>

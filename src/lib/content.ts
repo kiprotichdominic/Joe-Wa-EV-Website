@@ -16,7 +16,7 @@ export type Plan = {
   current?: boolean;
 };
 
-// Lease plans (/drive). The id is the value the Leads API stores as preferred_plan.
+// Lease plans (/lease-a-vehicle). The id is the value the Leads API stores as preferred_plan.
 // Rent-to-own has its own figures in rent-to-own.ts.
 export const plans: Plan[] = [
   { id: "Option B", name: "Slow charge", model: "Henry 205", image: "/cars/henry-205.png", rate: 2900, deposit: 10000, charger: "Slow", rangeKm: 205, current: true },

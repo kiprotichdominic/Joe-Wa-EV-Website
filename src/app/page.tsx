@@ -7,7 +7,6 @@ import { CarPlans, FeatureStrip, HeroBenefits, StatsBand } from "@/components/ho
 import { CtaBand, HeroVisual } from "@/components/sections";
 import { Chip, Container, SectionTitle, TextLink, buttonClass } from "@/components/ui";
 import { driverFaqs, investorFaqs } from "@/lib/content";
-import { site } from "@/lib/site";
 
 const why = [
   { icon: Gauge, title: "Cheaper per kilometre", body: "Charging costs a fraction of petrol for the same distance, so more of each trip stays with you." },
@@ -22,16 +21,20 @@ export default function Home() {
         <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
           <span className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft">
             <span className="size-2 rounded-full bg-forest" />
-            {site.tagline} · Nairobi
+            Electric cars for ride-hailing · Nairobi
           </span>
-          <h1 className="display text-[52px] leading-[0.95] sm:text-[88px]">
-            Drive electric. <span className="highlight">Earn more</span> every day.
+          {/* One sentence per line; sizes are set so "Earn more every day." fits the column. */}
+          <h1 className="display text-[44px] leading-[0.95] sm:text-[72px] lg:text-[56px] xl:text-[72px]">
+            <span className="block">Drive electric.</span>
+            <span className="block">
+              <span className="highlight">Earn more</span> every day.
+            </span>
           </h1>
           <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">
             Lease an electric car for Uber and Bolt, or <Link href="/rent-to-own" className="font-semibold text-ink underline underline-offset-4">rent to own</Link> one. Pay by M-Pesa, any day. Sundays are on us.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/drive#apply" className={buttonClass("primary", "lg")}>
+            <Link href="/lease-a-vehicle#apply" className={buttonClass("primary", "lg")}>
               Apply to drive <ArrowRight className="size-[18px]" aria-hidden />
             </Link>
             <Link href="/invest" className={buttonClass("outline", "lg")}>
@@ -50,7 +53,7 @@ export default function Home() {
       <Container className="flex flex-col gap-10 pt-20 pb-14 lg:pt-28">
         <SectionTitle eyebrow="Two ways in" title="One car. Two ways to earn." rule />
         <div className="grid gap-6 md:grid-cols-2">
-          <Link href="/drive" className="group flex flex-col gap-7 rounded-[28px] border border-line bg-white p-8 transition-transform hover:-translate-y-0.5 sm:p-10">
+          <Link href="/lease-a-vehicle" className="group flex flex-col gap-7 rounded-[28px] border border-line bg-white p-8 transition-transform hover:-translate-y-0.5 sm:p-10">
             <div className="flex items-start justify-between">
               <span className="flex size-14 items-center justify-center rounded-2xl bg-tint">
                 <Car className="size-7 text-forest" strokeWidth={1.75} aria-hidden />
@@ -121,10 +124,9 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <StatsBand />
         </Container>
       </section>
-
-      <StatsBand />
 
       <Container className="flex flex-wrap gap-14 py-20 lg:py-28">
         <div className="flex flex-[1_1_300px] flex-col items-start gap-4">
@@ -139,7 +141,7 @@ export default function Home() {
       <CtaBand
         title="Ready to drive?"
         body="Apply in two minutes. Our team calls you back within one working day."
-        primary={{ href: "/drive#apply", label: "Apply to drive" }}
+        primary={{ href: "/lease-a-vehicle#apply", label: "Apply to drive" }}
         whatsappText="Hi Joe Wa EV, I'd like to drive one of your EVs."
       />
     </>

@@ -14,7 +14,6 @@ function appUrl(): string | null {
 
 export const site = {
   name: "Joe Wa EV",
-  tagline: "Umeme bila stress",
   description:
     "Lease an electric car for Uber and Bolt in Nairobi, or lease to own one, or fund one and get paid every Wednesday.",
   url: siteUrl(),
@@ -45,7 +44,7 @@ export const partner = {
 export const whatsappLink = (text: string) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
-  { href: "/drive", label: "Lease a vehicle" },
+  { href: "/lease-a-vehicle", label: "Lease a vehicle" },
   { href: "/rent-to-own", label: "Lease to own" },
   { href: "/invest", label: "Invest" },
   { href: "/how-it-works", label: "How it works" },

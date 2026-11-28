@@ -1,11 +1,12 @@
 "use client";
 
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Container, Logo, buttonClass } from "@/components/ui";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { nav, site, whatsappLink } from "@/lib/site";
 
 export function Header() {
@@ -14,8 +15,15 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const isInvest = pathname.startsWith("/invest");
-  const cta = isInvest ? { href: "/invest#register", label: "Register interest" } : { href: "/drive#apply", label: "Apply to drive" };
+  const cta = isInvest ? { href: "/invest#register", label: "Register interest" } : { href: "/lease-a-vehicle#apply", label: "Apply to drive" };
 
   return (
     <header className="sticky top-0 z-40 border-b border-night-line bg-night text-white">
@@ -47,7 +55,7 @@ export function Header() {
             rel="noopener noreferrer"
             className="hidden items-center gap-2 text-[15px] font-medium whitespace-nowrap text-white/90 transition-colors hover:text-volt xl:flex"
           >
-            <MessageCircle className="size-5 text-volt" strokeWidth={1.75} aria-hidden />
+            <WhatsAppIcon className="size-5 text-volt" strokeWidth={1.75} aria-hidden />
             <span className="sr-only">WhatsApp us on </span>
             {site.phone}
           </a>

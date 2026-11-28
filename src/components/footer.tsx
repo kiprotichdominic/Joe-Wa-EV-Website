@@ -7,8 +7,8 @@ const columns = [
   {
     title: "Lease a vehicle",
     links: [
-      { href: "/drive#plans", label: "Plans" },
-      { href: "/drive#apply", label: "Apply" },
+      { href: "/lease-a-vehicle#plans", label: "Plans" },
+      { href: "/lease-a-vehicle#apply", label: "Apply" },
       { href: site.appUrl, label: "Driver app" },
       { href: "/faq", label: "FAQ" },
     ],
@@ -79,8 +79,14 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-sm text-on-night-soft">
-          <span>© {new Date().getFullYear()} Joe Wa EV · {site.tagline}</span>
+          <span>© {new Date().getFullYear()} Joe Wa EV</span>
           <span>Your data is handled under the Kenya Data Protection Act, 2019.</span>
+          <span>
+            Built by{" "}
+            <a href="https://chesogori.com/" target="_blank" rel="noopener" className="font-medium text-on-night underline-offset-4 hover:text-white hover:underline">
+              Chesogori Studio
+            </a>
+          </span>
         </div>
       </Container>
     </footer>

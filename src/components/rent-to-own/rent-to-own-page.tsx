@@ -1,16 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { Check, IdCard, MessageCircle, ShieldCheck, Smartphone } from "lucide-react";
+import { Check, IdCard, ShieldCheck, Smartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { DriverForm } from "@/components/drive/driver-form";
 import { driverFormCopy, type Lang } from "@/components/drive/driver-form-copy";
 import { PlanProvider, usePlan } from "@/components/drive/plan-context";
 import { FaqList } from "@/components/faq-list";
+import { PlanCard } from "@/components/plan-card";
 import { StepGrid } from "@/components/sections";
 import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
 import { VideoCard } from "@/components/video-card";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { BILLABLE_DAYS_PER_WEEK, kes } from "@/lib/content";
 import { ownership, rentToOwnCopy, rtoPlans } from "@/lib/rent-to-own";
 import { partner, whatsappLink } from "@/lib/site";
@@ -87,7 +89,7 @@ export function RentToOwnPage() {
                   onClick={() => track("whatsapp_click", { page: "/rent-to-own", ...(source && { source }) })}
                   className={buttonClass("outline-light", "lg")}
                 >
-                  <MessageCircle className="size-5" strokeWidth={1.75} aria-hidden /> {t.whatsapp}
+                  <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> {t.whatsapp}
                 </a>
               </div>
               <PartnerBadge label={t.partner} />
@@ -167,7 +169,7 @@ export function RentToOwnPage() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center gap-2 font-semibold text-forest hover:underline"
               >
-                <MessageCircle className="size-5" strokeWidth={1.75} aria-hidden /> {t.whatsapp}
+                <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> {t.whatsapp}
               </a>
             </div>
             <div className="min-w-0 flex-[1.3_1_520px]">
@@ -228,59 +230,45 @@ function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => voi
   );
 }
 
-// Compact plan picker: choosing a plan pre-fills the form below and scrolls to it.
+// Plan picker: choosing a plan pre-fills the form below and scrolls to it.
 function PlanPicker({ t }: { t: (typeof rentToOwnCopy)["en"] }) {
   const { plan: selected, choose } = usePlan();
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
+    <div className="grid gap-6 lg:grid-cols-2">
       {rtoPlans.map((p) => {
         const isSelected = p.id === selected.id;
         return (
-          <button
+          <PlanCard
             key={p.id}
-            type="button"
-            aria-pressed={isSelected}
-            onClick={() => {
-              choose(p.id, "rto_plan");
-              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              document.getElementById("apply")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-            }}
-            className={`flex flex-col gap-5 rounded-[24px] bg-white p-6 text-left transition-shadow ${isSelected ? "border-2 border-forest shadow-[0_0_0_6px_rgba(46,125,10,0.10)]" : "border border-line hover:border-ink/40"}`}
-          >
-            <span className="flex min-h-[30px] items-center justify-between gap-3">
-              <span className="flex flex-col gap-0.5">
-                <span className="text-lg font-semibold">{p.name}</span>
-                {p.rangeKm && <span className="text-sm text-muted">{t.range(p.rangeKm)}</span>}
-              </span>
-              {p.current && <span className="rounded-full bg-volt px-3 py-1.5 text-[13px] font-semibold text-night">{t.currentOffer}</span>}
-            </span>
-            <span className="flex items-baseline gap-2">
-              <span className="display tabular text-[48px] leading-none">{kes(p.rate)}</span>
-              <span className="text-muted">{t.perDay}</span>
-            </span>
-            <span className="flex flex-col gap-2.5 border-t border-line pt-4 text-[15px]">
-              <Row label={t.deposit} value={`KES ${kes(p.deposit)}`} />
-              <Row label={t.charger} value={t.chargerType[p.charger]} />
-              <Row label={t.perWeek} value={`KES ${kes(p.rate * BILLABLE_DAYS_PER_WEEK)}`} />
-            </span>
-            <span
-              className={`mt-auto flex min-h-11 items-center justify-center gap-2 rounded-full font-semibold ${isSelected ? "bg-forest text-white" : "border-[1.5px] border-ink"}`}
-            >
-              {isSelected && <Check className="size-4" strokeWidth={2.5} aria-hidden />}
-              {isSelected ? t.chosen : t.choose}
-            </span>
-          </button>
+            plan={p}
+            selected={isSelected}
+            subtitle={t.chargeType[p.charger]}
+            rangeCaption={t.rangeCaption}
+            badge={p.current ? t.currentOffer : undefined}
+            price={{ amount: p.rate, unit: t.perDay }}
+            rows={[
+              { label: t.deposit, value: `KES ${kes(p.deposit)}` },
+              { label: t.perWeek, value: `KES ${kes(p.rate * BILLABLE_DAYS_PER_WEEK)}` },
+            ]}
+            action={
+              <button
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => {
+                  choose(p.id, "rto_plan");
+                  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                  document.getElementById("apply")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+                }}
+                className={`flex min-h-12 w-full items-center justify-center gap-2 rounded-full font-semibold transition-colors ${isSelected ? "bg-forest text-white hover:bg-forest-hover" : "border-[1.5px] border-ink hover:bg-ink hover:text-white"}`}
+              >
+                {isSelected && <Check className="size-4" strokeWidth={2.5} aria-hidden />}
+                {isSelected ? t.chosen : t.choose}
+                <span className="sr-only">: {p.model}</span>
+              </button>
+            }
+          />
         );
       })}
     </div>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <span className="flex justify-between gap-3">
-      <span className="text-muted">{label}</span>
-      <span className="tabular font-semibold">{value}</span>
-    </span>
   );
 }

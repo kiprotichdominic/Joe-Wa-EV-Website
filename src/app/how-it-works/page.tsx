@@ -55,7 +55,7 @@ export default function HowItWorksPage() {
       <CtaBand
         title="Start today."
         body="Drivers apply in two minutes. Investors register interest and we call."
-        primary={{ href: "/drive#apply", label: "Apply to drive" }}
+        primary={{ href: "/lease-a-vehicle#apply", label: "Apply to drive" }}
         whatsappText="Hi Joe Wa EV, I have a question."
       />
     </>
