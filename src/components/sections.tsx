@@ -73,40 +73,6 @@ export function StepGrid({ steps }: { steps: Step[] }) {
   );
 }
 
-export function PhoneMock() {
-  const rows = [
-    { day: "Tue 1 Dec", status: "Unpaid", cls: "text-bad font-semibold" },
-    { day: "Mon 30 Nov", status: "Paid", cls: "text-ok font-semibold" },
-    { day: "Sun 29 Nov", status: "Free", cls: "text-muted" },
-    { day: "Sat 28 Nov", status: "Paid", cls: "text-ok font-semibold" },
-  ];
-  return (
-    <div role="img" aria-label="The Joe Wa EV driver app showing a balance of KES 2,900, paid up to Monday 30 November" className="mx-auto h-[600px] w-[300px] shrink-0 rounded-[44px] bg-ink p-3">
-      <div className="flex h-full flex-col gap-4 rounded-[34px] bg-paper px-5 py-7" aria-hidden>
-        <div className="flex items-center justify-between">
-          <span className="display text-lg">Habari, driver</span>
-          <span className="text-xs text-muted">KDT 507K</span>
-        </div>
-        <div className="flex flex-col gap-1.5 rounded-[20px] bg-night p-5 text-white">
-          <span className="text-[13px] text-on-night">Balance due</span>
-          <span className="display tabular text-[36px] leading-none">KES 2,900</span>
-          <span className="text-[13px] text-volt">Paid up to Mon 30 Nov</span>
-        </div>
-        <span className="flex min-h-12 items-center justify-center rounded-full bg-volt font-semibold text-night">Pay with M-Pesa</span>
-        <span className="mt-1 text-[13px] font-semibold text-muted">Invoices</span>
-        <div className="flex flex-col rounded-2xl border border-line bg-white text-sm">
-          {rows.map((r, i) => (
-            <div key={r.day} className={`flex justify-between px-4 py-3.5 ${i < rows.length - 1 ? "border-b border-line" : ""}`}>
-              <span>{r.day}</span>
-              <span className={r.cls}>{r.status}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function CtaBand({
   title,
   body,

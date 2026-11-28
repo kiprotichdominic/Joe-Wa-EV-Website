@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 
 import { Choice, ChoiceGroup, Consent, Field, FormError, Honeypot, inputClass, toFieldErrors } from "@/components/form-parts";
 import { buttonClass } from "@/components/ui";
-import { kes, plans } from "@/lib/content";
+import { kes, plans as allPlans, type Plan } from "@/lib/content";
 import { sendLead } from "@/lib/leads";
 import { whatsappLink } from "@/lib/site";
 import { track } from "@/lib/track";
@@ -15,7 +15,20 @@ import { usePlan } from "./plan-context";
 
 // `source` tags campaign traffic (e.g. a QR flyer). The leads API doesn't store it,
 // so it goes to analytics and into any WhatsApp hand-off where staff can see it.
-export function DriverForm({ copy = driverFormCopy.en, source }: { copy?: DriverFormCopy; source?: string }) {
+// The leads API requires id_number; when the form doesn't ask for it, staff see this instead.
+const ID_NOT_ASKED = "Not asked";
+
+export function DriverForm({
+  copy = driverFormCopy.en,
+  source,
+  plans = allPlans,
+  askIdNumber = true,
+}: {
+  copy?: DriverFormCopy;
+  source?: string;
+  plans?: Plan[];
+  askIdNumber?: boolean;
+}) {
   const t = copy;
   const { plan, choose } = usePlan();
   const [f, setF] = useState({ name: "", phone: "", id_number: "", area: "", licence: "yes", deposit: "yes" });
@@ -43,7 +56,7 @@ export function DriverForm({ copy = driverFormCopy.en, source }: { copy?: Driver
     const errs: Record<string, string> = {};
     if (!f.name.trim()) errs.name = t.errName;
     if (!f.phone.trim()) errs.phone = t.errPhone;
-    if (!f.id_number.trim()) errs.id_number = t.errId;
+    if (askIdNumber && !f.id_number.trim()) errs.id_number = t.errId;
     if (!f.area.trim()) errs.area = t.errArea;
     if (!consent) errs.consent = t.errConsent;
     setFields(errs);
@@ -56,7 +69,7 @@ export function DriverForm({ copy = driverFormCopy.en, source }: { copy?: Driver
       type: "driver",
       name: f.name.trim(),
       phone: f.phone.trim(),
-      id_number: f.id_number.trim(),
+      id_number: askIdNumber ? f.id_number.trim() : ID_NOT_ASKED,
       area: f.area.trim(),
       preferred_plan: plan.id,
       licence_held: f.licence === "yes",
@@ -104,10 +117,13 @@ export function DriverForm({ copy = driverFormCopy.en, source }: { copy?: Driver
         <Field label={t.phone} error={fields.phone} hint={t.phoneHint}>
           <input className={inputClass} value={f.phone} onChange={(e) => set("phone")(e.target.value)} placeholder="0712 345 678" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!fields.phone} />
         </Field>
-        <Field label={t.idNumber} error={fields.id_number}>
-          <input className={inputClass} value={f.id_number} onChange={(e) => set("id_number")(e.target.value)} placeholder={t.idPlaceholder} inputMode="numeric" aria-invalid={!!fields.id_number} />
-        </Field>
-        <Field label={t.area} error={fields.area}>
+        {askIdNumber && (
+          <Field label={t.idNumber} error={fields.id_number}>
+            <input className={inputClass} value={f.id_number} onChange={(e) => set("id_number")(e.target.value)} placeholder={t.idPlaceholder} inputMode="numeric" aria-invalid={!!fields.id_number} />
+          </Field>
+        )}
+        {/* Without the ID field the area input would sit alone in one column. */}
+        <Field label={t.area} error={fields.area} className={askIdNumber ? "" : "sm:col-span-2"}>
           <input className={inputClass} value={f.area} onChange={(e) => set("area")(e.target.value)} placeholder={t.areaPlaceholder} aria-invalid={!!fields.area} />
         </Field>
       </div>
@@ -138,7 +154,7 @@ export function DriverForm({ copy = driverFormCopy.en, source }: { copy?: Driver
         buttonLabel={t.sendOnWhatsapp}
         whatsappText={
           fallback
-            ? `Hi Joe Wa EV, I'd like to drive.\nName: ${f.name}\nPhone: ${f.phone}\nID: ${f.id_number}\nArea: ${f.area}\nPlan: ${plan.name}\nLicence: ${f.licence === "yes" ? "Yes" : "No"}\nDeposit ready: ${f.deposit === "yes" ? "Yes" : "Not yet"}${sourceLine}`
+            ? `Hi Joe Wa EV, I'd like to drive.\nName: ${f.name}\nPhone: ${f.phone}${askIdNumber ? `\nID: ${f.id_number}` : ""}\nArea: ${f.area}\nPlan: ${plan.name}\nLicence: ${f.licence === "yes" ? "Yes" : "No"}\nDeposit ready: ${f.deposit === "yes" ? "Yes" : "Not yet"}${sourceLine}`
             : undefined
         }
       />

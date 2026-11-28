@@ -14,19 +14,14 @@ function cardShadow(recommended: boolean | undefined, selected: boolean) {
 
 export function PlanCards() {
   const { plan: selected, choose } = usePlan();
-  // DOM order stays as-is (recommended first on mobile); on desktop the recommended plan sits in the middle.
-  const others = plans.filter((p) => !p.current).map((p) => p.id);
-  const desktopOrder = (p: (typeof plans)[number]) =>
-    p.current ? "md:order-2" : others.indexOf(p.id) === 0 ? "md:order-1" : "md:order-3";
-
   return (
-    <div className="grid gap-5 md:grid-cols-3 md:items-center md:py-4">
+    <div className="mx-auto grid w-full max-w-[820px] gap-5 md:grid-cols-2">
       {plans.map((p) => {
         const isSelected = p.id === selected.id;
         return (
           <div
             key={p.id}
-            className={`flex flex-col gap-6 rounded-[28px] bg-white p-7 sm:p-8 ${desktopOrder(p)} ${p.current ? "md:py-11" : ""} ${isSelected ? "border-2 border-forest" : "border border-line"} ${cardShadow(p.current, isSelected)}`}
+            className={`flex flex-col gap-6 rounded-[28px] bg-white p-7 sm:p-8 ${isSelected ? "border-2 border-forest" : "border border-line"} ${cardShadow(p.current, isSelected)}`}
           >
             <div className="flex min-h-[30px] items-center justify-between gap-3">
               <h3 className="text-lg font-semibold">{p.name}</h3>
@@ -38,6 +33,7 @@ export function PlanCards() {
             </p>
             <dl className="flex flex-col gap-3 border-t border-line pt-5 text-[15px]">
               <div className="flex justify-between"><dt className="text-muted">Deposit</dt><dd className="tabular font-semibold">KES {kes(p.deposit)}</dd></div>
+              {p.rangeKm && <div className="flex justify-between"><dt className="text-muted">Range per charge</dt><dd className="tabular font-semibold">{p.rangeKm} km</dd></div>}
               <div className="flex justify-between"><dt className="text-muted">Charger</dt><dd className="font-semibold">{p.charger}</dd></div>
               <div className="flex justify-between"><dt className="text-muted">Per week ({BILLABLE_DAYS_PER_WEEK} days)</dt><dd className="tabular font-semibold">KES {kes(p.rate * BILLABLE_DAYS_PER_WEEK)}</dd></div>
             </dl>

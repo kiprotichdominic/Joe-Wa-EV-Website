@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Container, Logo, buttonClass } from "@/components/ui";
-import { nav, site } from "@/lib/site";
+import { nav } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
@@ -41,11 +41,6 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          {site.appUrl && (
-            <a href={site.appUrl} className="text-[15px] font-medium text-white/90 hover:text-volt">
-              Log in
-            </a>
-          )}
           <Link href={cta.href} className={buttonClass("primary")}>
             {cta.label}
           </Link>
@@ -71,11 +66,6 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            {site.appUrl && (
-              <a href={site.appUrl} className="flex min-h-12 items-center text-lg font-medium text-on-night hover:text-volt">
-                Log in / driver app
-              </a>
-            )}
             <Link href={cta.href} className={buttonClass("primary", "lg", "mt-3")}>
               {cta.label}
             </Link>

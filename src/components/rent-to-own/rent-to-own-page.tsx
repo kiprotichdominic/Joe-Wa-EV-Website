@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Check, IdCard, MessageCircle, ShieldCheck, Smartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -10,9 +11,9 @@ import { FaqList } from "@/components/faq-list";
 import { StepGrid } from "@/components/sections";
 import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
 import { VideoCard } from "@/components/video-card";
-import { BILLABLE_DAYS_PER_WEEK, kes, plans } from "@/lib/content";
-import { ownership, rentToOwnCopy } from "@/lib/rent-to-own";
-import { whatsappLink } from "@/lib/site";
+import { BILLABLE_DAYS_PER_WEEK, kes } from "@/lib/content";
+import { ownership, rentToOwnCopy, rtoPlans } from "@/lib/rent-to-own";
+import { partner, whatsappLink } from "@/lib/site";
 import { track } from "@/lib/track";
 
 const LANG_KEY = "jwe-lang";
@@ -66,12 +67,12 @@ export function RentToOwnPage() {
               <h1 className="display text-[46px] leading-[0.95] sm:text-[76px]">
                 {t.title[0]} <span className="text-volt">{t.title[1]}</span>
               </h1>
-              <p className="max-w-[560px] text-lg leading-relaxed text-on-night">{t.intro}</p>
-              <dl className="grid w-full max-w-[560px] grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <p className="text-base font-semibold text-on-night sm:text-lg">{t.tagline}</p>
+              <dl className="grid w-full max-w-[640px] grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {t.facts.map((fact) => (
-                  <div key={fact.label} className="flex flex-col gap-1 rounded-2xl bg-white/[0.06] p-4">
-                    <dt className="order-2 text-[13px] text-on-night">{fact.label}</dt>
-                    <dd className="display tabular order-1 text-[26px] leading-none text-white">{fact.value}</dd>
+                  <div key={fact.label} className="flex flex-col gap-1.5 rounded-2xl bg-white/[0.06] p-5 last:odd:col-span-2 sm:last:odd:col-span-1">
+                    <dt className="text-[13px] text-on-night">{fact.label}</dt>
+                    <dd className="display tabular whitespace-nowrap text-[26px] leading-none text-white sm:text-[30px]">{fact.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -89,6 +90,7 @@ export function RentToOwnPage() {
                   <MessageCircle className="size-5" strokeWidth={1.75} aria-hidden /> {t.whatsapp}
                 </a>
               </div>
+              <PartnerBadge label={t.partner} />
             </div>
             <VideoCard
               preview="/cars-preview.mp4"
@@ -169,7 +171,7 @@ export function RentToOwnPage() {
               </a>
             </div>
             <div className="min-w-0 flex-[1.3_1_520px]">
-              <DriverForm copy={driverFormCopy[lang]} source={source ? `rto-${source}` : "rto"} />
+              <DriverForm copy={driverFormCopy[lang]} source={source ? `rto-${source}` : "rto"} plans={rtoPlans} askIdNumber={false} />
             </div>
           </Container>
         </section>
@@ -194,6 +196,19 @@ export function RentToOwnPage() {
   );
 }
 
+// White chip so the green logo keeps its contrast on the dark hero.
+function PartnerBadge({ label }: { label: string }) {
+  return (
+    <div className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-6 pl-1.5 text-night">
+      <Image src={partner.logo} alt="" width={56} height={56} className="size-12 sm:size-14" />
+      <span className="flex flex-col leading-tight">
+        <span className="text-[13px] text-muted">{label}</span>
+        <span className="text-lg font-bold sm:text-xl">{partner.name}</span>
+      </span>
+    </div>
+  );
+}
+
 function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
   return (
     <div role="group" aria-label="Language / Lugha" className="flex shrink-0 rounded-full bg-white/10 p-1">
@@ -213,23 +228,30 @@ function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => voi
   );
 }
 
-// Compact plan picker: choosing a plan pre-fills the form below.
+// Compact plan picker: choosing a plan pre-fills the form below and scrolls to it.
 function PlanPicker({ t }: { t: (typeof rentToOwnCopy)["en"] }) {
   const { plan: selected, choose } = usePlan();
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {plans.map((p) => {
+    <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
+      {rtoPlans.map((p) => {
         const isSelected = p.id === selected.id;
         return (
           <button
             key={p.id}
             type="button"
             aria-pressed={isSelected}
-            onClick={() => choose(p.id, "rto_plan")}
+            onClick={() => {
+              choose(p.id, "rto_plan");
+              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              document.getElementById("apply")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+            }}
             className={`flex flex-col gap-5 rounded-[24px] bg-white p-6 text-left transition-shadow ${isSelected ? "border-2 border-forest shadow-[0_0_0_6px_rgba(46,125,10,0.10)]" : "border border-line hover:border-ink/40"}`}
           >
             <span className="flex min-h-[30px] items-center justify-between gap-3">
-              <span className="text-lg font-semibold">{p.name}</span>
+              <span className="flex flex-col gap-0.5">
+                <span className="text-lg font-semibold">{p.name}</span>
+                {p.rangeKm && <span className="text-sm text-muted">{t.range(p.rangeKm)}</span>}
+              </span>
               {p.current && <span className="rounded-full bg-volt px-3 py-1.5 text-[13px] font-semibold text-night">{t.currentOffer}</span>}
             </span>
             <span className="flex items-baseline gap-2">

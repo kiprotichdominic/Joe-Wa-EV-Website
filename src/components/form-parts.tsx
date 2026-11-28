@@ -9,15 +9,17 @@ export function Field({
   label,
   error,
   hint,
+  className = "",
   children,
 }: {
   label: string;
   error?: string;
   hint?: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <label className="flex flex-col gap-2 text-[15px] font-medium">
+    <label className={`flex flex-col gap-2 text-[15px] font-medium ${className}`}>
       {label}
       {children}
       {error ? (

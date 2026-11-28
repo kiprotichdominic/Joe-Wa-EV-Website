@@ -48,3 +48,12 @@ ffmpeg -ss 12 -t 8 -i public/joe_wa_ev_video.mp4 -an -vf "scale=432:-2,fps=24" -
 - Final privacy notice (same version as the dashboard's)
 - Domain in `NEXT_PUBLIC_SITE_URL`, and `NEXT_PUBLIC_APP_URL` pointing at the driver app
 - Photos for the About page, and permission from the people in the videos
+
+## When the driver app launches
+
+The site launches before the driver app, so it tells drivers to pay by paybill only and doesn't mention the app. When the app is live:
+
+- Set `NEXT_PUBLIC_APP_URL` in production. This turns on the footer's "Driver app", "Investor log in" and "Or pay in the driver app" links, and the investor portal log-in on `/invest`. Leave it unset until then (`.env.example` sets it to localhost for development only).
+- Add "pay in the driver app with your M-Pesa PIN" back to the "How paying works" lists in `src/app/drive/page.tsx` and `src/lib/rent-to-own.ts` (English and Swahili).
+- Mention the app again in the payment step and payment FAQ in `src/lib/content.ts` and `src/lib/rent-to-own.ts`, and in the intro on `src/app/contact/page.tsx`.
+- `PhoneMock` in `src/components/sections.tsx` is an app screen mock-up, unused for now. It can go on `/drive` once the real app looks like it.

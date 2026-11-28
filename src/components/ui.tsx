@@ -21,7 +21,7 @@ export function buttonClass(variant: Variant = "primary", size: Size = "md", ext
 }
 
 export function Container({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[1320px] px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
 export function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDark?: boolean }) {
@@ -53,7 +53,7 @@ export function SectionTitle({
   );
 }
 
-const LOGO_RATIO = 1023 / 403;
+const LOGO_RATIO = 1023 / 365;
 
 // Width is set explicitly from the logo's ratio: with `width: auto` a flex
 // column stretches the image to its full width and flattens the logo.
@@ -61,9 +61,9 @@ export function Logo({ height = 56 }: { height?: number }) {
   return (
     <Image
       src="/logo.png"
-      alt="Joe Wa EV, Umeme bila stress"
+      alt="Joe Wa EV"
       width={1023}
-      height={403}
+      height={365}
       priority
       className="block shrink-0 object-contain"
       style={{ height, width: Math.round(height * LOGO_RATIO) }}

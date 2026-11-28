@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 const columns = [
   {
-    title: "Drive",
+    title: "Lease a vehicle",
     links: [
       { href: "/drive#plans", label: "Plans" },
       { href: "/drive#apply", label: "Apply" },

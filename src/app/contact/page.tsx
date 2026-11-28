@@ -24,7 +24,7 @@ export default function ContactPage() {
         <Eyebrow>Contact</Eyebrow>
         <h1 className="display text-[52px] leading-[0.95] sm:text-[80px]">Talk to a person.</h1>
         <p className="max-w-[600px] text-lg leading-relaxed text-ink-soft">
-          WhatsApp is the fastest way to reach us. Already driving and need to pay? Use the driver app or paybill {site.paybill}.
+          WhatsApp is the fastest way to reach us. Already driving and need to pay? Pay by M-Pesa to paybill {site.paybill}.
         </p>
       </div>
 

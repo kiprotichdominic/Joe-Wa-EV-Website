@@ -9,10 +9,8 @@ import { driverFaqs, investorFaqs } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const proof = [
-  { value: "2,900", label: "KES a day, current plan" },
+  { value: "2", label: "Ways to drive: lease or lease to own" },
   { value: "6 days", label: "Billed a week. Sunday free" },
-  { value: "0", label: "Late penalties" },
-  { value: "Weds", label: "Investor payouts, every week" },
 ];
 
 const why = [
@@ -34,7 +32,7 @@ export default function Home() {
             Drive electric. <span className="highlight">Earn more</span> every day.
           </h1>
           <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">
-            Lease an electric car for Uber and Bolt from <strong className="text-ink">KES 2,900 a day</strong>. Pay by M-Pesa, any day. Sundays are on us.
+            Lease an electric car for Uber and Bolt, or <Link href="/rent-to-own" className="font-semibold text-ink underline underline-offset-4">rent to own</Link> one. Pay by M-Pesa, any day. Sundays are on us.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/drive#apply" className={buttonClass("primary", "lg")}>
@@ -56,7 +54,7 @@ export default function Home() {
       </Container>
 
       <section aria-label="Key facts" className="bg-night text-white">
-        <Container className="grid grid-cols-2 gap-6 py-12 lg:grid-cols-4">
+        <Container className="grid gap-6 py-12 sm:grid-cols-2">
           {proof.map((p) => (
             <div key={p.label} className="flex flex-col gap-1.5 border-l border-white/15 pl-5">
               <span className="display tabular text-[44px] leading-none text-volt">{p.value}</span>
@@ -77,13 +75,13 @@ export default function Home() {
               <span className="rounded-full bg-volt px-3 py-1.5 text-[13px] font-semibold text-night">For drivers</span>
             </div>
             <div className="flex flex-col gap-2.5">
-              <h3 className="display text-[40px] leading-none">Drive an EV</h3>
+              <h3 className="display text-[40px] leading-none">Lease a vehicle</h3>
               <p className="text-[17px] leading-relaxed text-ink-soft">Your own electric car for ride-hailing, leased by the day. Pay daily by M-Pesa and keep what you earn.</p>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <Chip>From KES 2,900/day</Chip>
+              <Chip>Lease or lease to own</Chip>
               <Chip>Sundays free</Chip>
-              <Chip>Deposit from KES 6,000</Chip>
+              <Chip>Pay by M-Pesa</Chip>
             </div>
             <span className="mt-auto flex items-center gap-2 font-semibold text-forest">
               See plans and apply <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-1" aria-hidden />
@@ -144,7 +142,7 @@ export default function Home() {
           <TextLink href="/faq">All questions <ArrowRight className="size-4" aria-hidden /></TextLink>
         </div>
         <div className="flex-[2_1_520px]">
-          <FaqList faqs={[...driverFaqs.slice(0, 3), investorFaqs[0]]} />
+          <FaqList faqs={[...driverFaqs.slice(1, 4), investorFaqs[0]]} />
         </div>
       </Container>
 

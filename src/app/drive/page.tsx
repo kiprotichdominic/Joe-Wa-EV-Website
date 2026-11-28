@@ -7,14 +7,13 @@ import { DriverForm } from "@/components/drive/driver-form";
 import { PlanCards } from "@/components/drive/plan-cards";
 import { PlanProvider } from "@/components/drive/plan-context";
 import { FaqList } from "@/components/faq-list";
-import { PhoneMock } from "@/components/sections";
-import { Container, Eyebrow, SectionTitle, TextLink, buttonClass } from "@/components/ui";
+import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
 import { VideoCard } from "@/components/video-card";
 import { driverFaqs } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Drive an EV for Uber and Bolt",
+  title: "Lease a vehicle for Uber and Bolt",
   description: "Lease an electric car in Nairobi from KES 2,900 a day. Sundays free, pay by M-Pesa, no late penalties.",
   alternates: { canonical: "/drive" },
 };
@@ -29,8 +28,8 @@ const info = [
     icon: Smartphone,
     title: "How paying works",
     items: [
-      "Pay in the driver app with your M-Pesa PIN",
-      `Or paybill ${site.paybill}, account ${site.accountPrefix}RegNo`,
+      `Pay by M-Pesa to paybill ${site.paybill}`,
+      `Account ${site.accountPrefix} followed by your car registration`,
       "Each payment clears your oldest day first",
       "SMS receipt with your paid-up-to date",
     ],
@@ -46,7 +45,7 @@ export default function DrivePage() {
   return (
     <PlanProvider>
       <Container className="flex max-w-[1000px] flex-col items-center gap-6 pt-16 pb-14 text-center sm:pt-20">
-        <Eyebrow>Drive with Joe Wa EV</Eyebrow>
+        <Eyebrow>Lease a vehicle with Joe Wa EV</Eyebrow>
         <h1 className="display text-[52px] leading-[0.95] sm:text-[88px]">
           Your own EV for ride-hailing, <span className="highlight">by the day.</span>
         </h1>
@@ -111,19 +110,6 @@ export default function DrivePage() {
         </Container>
       </section>
 
-      <section className="border-y border-line bg-white">
-        <Container className="flex flex-wrap items-center gap-14 py-20 lg:py-24">
-          <div className="flex flex-[1_1_380px] flex-col items-start gap-4">
-            <SectionTitle eyebrow="The driver app" title="Your balance, always in your pocket." />
-            <p className="text-lg leading-relaxed text-ink-soft">
-              See what you owe, the day you&apos;re paid up to, and every invoice. Pay in two taps. Install it on your phone, no app store needed.
-            </p>
-            {site.appUrl && <TextLink href={site.appUrl}>Already driving? Open the app</TextLink>}
-          </div>
-          <PhoneMock />
-        </Container>
-      </section>
-
       <section id="apply" aria-labelledby="apply-title">
         <Container className="flex flex-wrap gap-14 py-20 lg:py-28">
           <div className="flex flex-[1_1_320px] flex-col items-start gap-4">
@@ -142,7 +128,7 @@ export default function DrivePage() {
             </a>
           </div>
           <div className="min-w-0 flex-[1.3_1_520px]">
-            <DriverForm />
+            <DriverForm askIdNumber={false} />
           </div>
         </Container>
       </section>
