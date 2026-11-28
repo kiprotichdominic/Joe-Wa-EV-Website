@@ -47,22 +47,19 @@ export default function Home() {
             <CheckItem>Pay from your phone</CheckItem>
             <CheckItem>SMS receipt every time</CheckItem>
           </div>
+          <dl aria-label="Key facts" className="grid grid-cols-2 gap-6 border-t border-line pt-7">
+            {proof.map((p) => (
+              <div key={p.label} className="flex flex-col-reverse gap-1.5 border-l-2 border-volt pl-4">
+                <dt className="text-[15px] text-ink-soft">{p.label}</dt>
+                <dd className="display tabular text-[40px] leading-none text-ink">{p.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="min-w-0 flex-[1_1_480px]">
           <HeroVisual />
         </div>
       </Container>
-
-      <section aria-label="Key facts" className="bg-night text-white">
-        <Container className="grid gap-6 py-12 sm:grid-cols-2">
-          {proof.map((p) => (
-            <div key={p.label} className="flex flex-col gap-1.5 border-l border-white/15 pl-5">
-              <span className="display tabular text-[44px] leading-none text-volt">{p.value}</span>
-              <span className="text-[15px] text-on-night">{p.label}</span>
-            </div>
-          ))}
-        </Container>
-      </section>
 
       <Container className="flex flex-col gap-10 pt-20 pb-14 lg:pt-28">
         <SectionTitle eyebrow="Two ways in" title="One car. Two ways to earn." />
