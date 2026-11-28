@@ -10,7 +10,7 @@ import { FaqList } from "@/components/faq-list";
 import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
 import { VideoCard } from "@/components/video-card";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
-import { driverFaqs } from "@/lib/content";
+import { driverFaqs, kes, plans } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,23 +42,67 @@ const info = [
   },
 ];
 
+const minRate = Math.min(...plans.map((p) => p.rate));
+const minDeposit = Math.min(...plans.map((p) => p.deposit));
+
+const facts = [
+  { value: `KES ${kes(minRate)}`, label: "Daily rate from" },
+  { value: `KES ${kes(minDeposit)}`, label: "Deposit from" },
+  { value: "Free", label: "On Sundays" },
+];
+
+const WA_TEXT = "Hi Joe Wa EV, I'd like to drive one of your EVs.";
+
 export default function DrivePage() {
   return (
     <PlanProvider>
-      <Container className="flex max-w-[1000px] flex-col items-center gap-6 pt-16 pb-14 text-center sm:pt-20">
-        <Eyebrow>Lease a vehicle with Joe Wa EV</Eyebrow>
-        <h1 className="display text-[52px] leading-[0.95] sm:text-[88px]">
-          Your own EV for ride-hailing, <span className="highlight">by the day.</span>
-        </h1>
-        <p className="max-w-[640px] text-lg leading-relaxed text-ink-soft sm:text-xl">
-          Pick a plan, pay a deposit, get the keys. Then pay daily by M-Pesa, Monday to Saturday. Sundays are free.
-        </p>
-      </Container>
+      {/* Hero: price, deposit and both actions above the fold, mirroring /rent-to-own. */}
+      <section className="bg-night text-white">
+        <Container className="flex flex-col gap-8 pt-6 pb-14 sm:pt-10 lg:flex-row lg:items-center lg:gap-14 lg:pb-20">
+          <div className="flex flex-1 flex-col items-start gap-5">
+            <Eyebrow onDark>Lease a vehicle with Joe Wa EV</Eyebrow>
+            <h1 className="display text-[46px] leading-[0.95] sm:text-[76px]">
+              Your own EV for ride-hailing, <span className="text-volt">by the day.</span>
+            </h1>
+            <p className="max-w-[560px] text-base font-semibold text-on-night sm:text-lg">
+              Pick a plan, pay a deposit, get the keys. Then pay daily by M-Pesa, Monday to Saturday.
+            </p>
+            <dl className="grid w-full max-w-[640px] grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {facts.map((fact) => (
+                <div key={fact.label} className="flex flex-col gap-1.5 rounded-2xl bg-white/[0.06] p-5 last:odd:col-span-2 sm:last:odd:col-span-1">
+                  <dt className="text-[13px] text-on-night">{fact.label}</dt>
+                  <dd className="display tabular whitespace-nowrap text-[26px] leading-none text-white sm:text-[30px]">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Link href="#apply" className={buttonClass("primary", "lg")}>Apply to drive</Link>
+              <a
+                href={whatsappLink(WA_TEXT)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClass("outline-light", "lg")}
+              >
+                <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> WhatsApp us
+              </a>
+            </div>
+          </div>
+          <VideoCard
+            preview="/cars-preview.mp4"
+            full="/joe_wa_ev_video_2.mp4"
+            poster="/cars-poster.jpg"
+            label="A walk around a Joe Wa EV car"
+            name="cars_tour"
+            className="mx-auto hidden w-full max-w-[300px] shrink-0 sm:block"
+          />
+        </Container>
+      </section>
 
-      <section id="plans" aria-label="Plans">
-        <Container>
+      <section id="plans" aria-labelledby="plans-title" className="pt-16 lg:pt-24">
+        <Container className="flex flex-col gap-8">
+          <SectionTitle eyebrow="Plans" title={<span id="plans-title">Choose your car.</span>} />
           <PlanCards />
-          <p className="mt-5 text-center text-sm text-muted">
+          <p className="text-sm text-muted">
             Rates and deposits are confirmed in your signed contract. Part of the deposit is refundable, as set in your contract.
           </p>
         </Container>
@@ -90,27 +134,6 @@ export default function DrivePage() {
         ))}
       </Container>
 
-      <section aria-labelledby="cars-title" className="bg-night text-white">
-        <Container className="flex flex-wrap items-center gap-14 py-20 lg:py-24">
-          <div className="flex flex-[1_1_380px] flex-col items-start gap-4">
-            <Eyebrow onDark>See the cars</Eyebrow>
-            <h2 id="cars-title" className="display text-[34px] leading-[1.02] sm:text-5xl">Take a walk around before you apply.</h2>
-            <p className="text-lg leading-relaxed text-on-night">
-              Compact, quiet electric cars built for city trips. Watch the tour, then come and see one in person.
-            </p>
-            <Link href="#apply" className={buttonClass("primary", "lg", "mt-2")}>Apply to drive</Link>
-          </div>
-          <VideoCard
-            preview="/cars-preview.mp4"
-            full="/joe_wa_ev_video_2.mp4"
-            poster="/cars-poster.jpg"
-            label="A walk around a Joe Wa EV car"
-            name="cars_tour"
-            className="mx-auto w-full max-w-[320px] shrink-0"
-          />
-        </Container>
-      </section>
-
       <section id="apply" aria-labelledby="apply-title">
         <Container className="flex flex-wrap gap-14 py-20 lg:py-28">
           <div className="flex flex-[1_1_320px] flex-col items-start gap-4">
@@ -120,7 +143,7 @@ export default function DrivePage() {
               We call back within one working day to talk through plans, the deposit and your start date.
             </p>
             <a
-              href={whatsappLink("Hi Joe Wa EV, I'd like to drive one of your EVs.")}
+              href={whatsappLink(WA_TEXT)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 font-semibold text-forest hover:underline"

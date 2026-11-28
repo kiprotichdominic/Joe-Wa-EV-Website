@@ -22,6 +22,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} · Electric cars for ride-hailing in Nairobi`, template: `%s · ${site.name}` },
   description: site.description,
+  // Studio credit: <meta name="author">, <link rel="author">, <meta name="creator">.
+  authors: [{ name: "Chesogori Studio", url: "https://www.chesogori.com/" }],
+  creator: "Chesogori Studio",
+  publisher: site.name,
   openGraph: { type: "website", siteName: site.name, locale: "en_KE", images: ["/og.png"] },
   twitter: { card: "summary_large_image" },
 };

@@ -9,7 +9,6 @@ const columns = [
     links: [
       { href: "/lease-a-vehicle#plans", label: "Plans" },
       { href: "/lease-a-vehicle#apply", label: "Apply" },
-      { href: site.appUrl, label: "Driver app" },
       { href: "/faq", label: "FAQ" },
     ],
   },
@@ -59,23 +58,6 @@ export function Footer() {
               ))}
             </div>
           ))}
-
-          <div className="flex flex-[0_1_280px] flex-col gap-2.5 rounded-[20px] border border-white/15 bg-white/5 p-6">
-            <span className="text-[13px] font-semibold tracking-[0.08em] text-volt uppercase">Already driving? Pay here</span>
-            <div className="flex justify-between gap-3">
-              <span className="text-on-night">Paybill</span>
-              <strong className="tabular">{site.paybill}</strong>
-            </div>
-            <div className="flex justify-between gap-3">
-              <span className="text-on-night">Account</span>
-              <strong>{site.accountPrefix}RegNo</strong>
-            </div>
-            {site.appUrl && (
-              <a href={site.appUrl} className="font-semibold text-volt hover:underline">
-                Or pay in the driver app
-              </a>
-            )}
-          </div>
         </div>
 
         <div className="flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-sm text-on-night-soft">
@@ -83,7 +65,7 @@ export function Footer() {
           <span>Your data is handled under the Kenya Data Protection Act, 2019.</span>
           <span>
             Built by{" "}
-            <a href="https://chesogori.com/" target="_blank" rel="noopener" className="font-medium text-on-night underline-offset-4 hover:text-white hover:underline">
+            <a href="https://www.chesogori.com/?utm_source=joewaev&utm_medium=referral&utm_campaign=footer_credit" target="_blank" rel="noopener" className="font-medium text-on-night underline-offset-4 hover:text-white hover:underline">
               Chesogori Studio
             </a>
           </span>
