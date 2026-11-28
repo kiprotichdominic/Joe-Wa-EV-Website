@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check, IdCard, ShieldCheck, Smartphone } from "lucide-react";
+import { ArrowRight, Check, IdCard, ShieldCheck, Smartphone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { DriverForm } from "@/components/drive/driver-form";
@@ -9,14 +9,18 @@ import { driverFormCopy, type Lang } from "@/components/drive/driver-form-copy";
 import { PlanProvider, usePlan } from "@/components/drive/plan-context";
 import { FaqList } from "@/components/faq-list";
 import { PlanCard } from "@/components/plan-card";
-import { StepGrid } from "@/components/sections";
+import { HeroVisual, StepGrid, type HeroVideo } from "@/components/sections";
 import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
-import { VideoCard } from "@/components/video-card";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { BILLABLE_DAYS_PER_WEEK, kes } from "@/lib/content";
 import { ownership, rentToOwnCopy, rtoPlans } from "@/lib/rent-to-own";
 import { partner, whatsappLink } from "@/lib/site";
 import { track } from "@/lib/track";
+
+const heroVideos: [HeroVideo, HeroVideo] = [
+  { preview: "/cars-preview.mp4", full: "/joe_wa_ev_video_2.mp4", poster: "/cars-poster.jpg", label: "A walk around a Joe Wa EV car", name: "rto_cars_tour" },
+  { preview: "/fleet-preview.mp4", full: "/joe_wa_ev_video_3.mp4", poster: "/fleet-poster.jpg", label: "A walk along the Joe Wa EV fleet", name: "rto_fleet" },
+];
 
 const LANG_KEY = "jwe-lang";
 const infoIcons = [IdCard, Smartphone, ShieldCheck];
@@ -58,52 +62,51 @@ export function RentToOwnPage() {
   return (
     <PlanProvider>
       <div lang={lang === "sw" ? "sw" : "en-KE"}>
-        {/* Hero: the whole offer above the fold on a phone, with the form one tap away. */}
-        <section className="bg-night text-white">
-          <Container className="flex flex-col gap-8 pt-6 pb-14 sm:pt-10 lg:flex-row lg:items-center lg:gap-14 lg:pb-20">
-            <div className="flex flex-1 flex-col items-start gap-5">
-              <div className="flex w-full items-center justify-between gap-3">
-                <Eyebrow onDark>{t.eyebrow}</Eyebrow>
-                <LangToggle lang={lang} onChange={switchLang} />
-              </div>
-              <h1 className="display text-[46px] leading-[0.95] sm:text-[76px]">
-                {t.title[0]} <span className="text-volt">{t.title[1]}</span>
-              </h1>
-              <p className="text-base font-semibold text-on-night sm:text-lg">{t.tagline}</p>
-              <dl className="grid w-full max-w-[640px] grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {t.facts.map((fact) => (
-                  <div key={fact.label} className="flex flex-col gap-1.5 rounded-2xl bg-white/[0.06] p-5 last:odd:col-span-2 sm:last:odd:col-span-1">
-                    <dt className="text-[13px] text-on-night">{fact.label}</dt>
-                    <dd className="display tabular whitespace-nowrap text-[26px] leading-none text-white sm:text-[30px]">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                <a href="#apply" onClick={() => track("rto_cta", { place: "hero" })} className={buttonClass("primary", "lg")}>
-                  {t.apply}
-                </a>
-                <a
-                  href={whatsappLink(waText)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => track("whatsapp_click", { page: "/rent-to-own", ...(source && { source }) })}
-                  className={buttonClass("outline-light", "lg")}
-                >
-                  <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> {t.whatsapp}
-                </a>
-              </div>
-              <PartnerBadge label={t.partner} />
+        {/* Hero: same layout as the homepage hero, with the language toggle and partner badge. */}
+        <Container className="flex flex-wrap items-center gap-14 pt-12 pb-16 sm:pt-[72px] sm:pb-[88px]">
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
+            <div className="flex w-full flex-wrap items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft">
+                <span className="size-2 rounded-full bg-forest" />
+                {t.eyebrow}
+              </span>
+              <LangToggle lang={lang} onChange={switchLang} />
             </div>
-            <VideoCard
-              preview="/cars-preview.mp4"
-              full="/joe_wa_ev_video_2.mp4"
-              poster="/cars-poster.jpg"
-              label="A walk around a Joe Wa EV car"
-              name="rto_cars_tour"
-              className="mx-auto hidden w-full max-w-[300px] shrink-0 sm:block"
-            />
-          </Container>
-        </section>
+            <h1 className="display text-[44px] leading-[0.95] sm:text-[72px] lg:text-[56px] xl:text-[72px]">
+              <span className="block">{t.title[0]}</span>
+              <span className="block">
+                <span className="highlight">{t.title[1]}</span>
+              </span>
+            </h1>
+            <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">{t.tagline}</p>
+            <div className="flex flex-wrap gap-3">
+              <a href="#apply" onClick={() => track("rto_cta", { place: "hero" })} className={buttonClass("primary", "lg")}>
+                {t.apply} <ArrowRight className="size-[18px]" aria-hidden />
+              </a>
+              <a
+                href={whatsappLink(waText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("whatsapp_click", { page: "/rent-to-own", ...(source && { source }) })}
+                className={buttonClass("outline", "lg")}
+              >
+                <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> {t.whatsapp}
+              </a>
+            </div>
+            <dl className="grid w-full max-w-[640px] grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {t.facts.map((fact) => (
+                <div key={fact.label} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-white p-5 last:odd:col-span-2 sm:last:odd:col-span-1">
+                  <dt className="text-[13px] text-muted">{fact.label}</dt>
+                  <dd className="display tabular whitespace-nowrap text-[26px] leading-none text-ink sm:text-[30px]">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <PartnerBadge label={t.partner} />
+          </div>
+          <div className="min-w-0 flex-[1_1_480px]">
+            <HeroVisual videos={heroVideos} />
+          </div>
+        </Container>
 
         {/* Ownership */}
         <Container className="py-16 lg:py-24">
@@ -201,7 +204,7 @@ export function RentToOwnPage() {
 // White chip so the green logo keeps its contrast on the dark hero.
 function PartnerBadge({ label }: { label: string }) {
   return (
-    <div className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-6 pl-1.5 text-night">
+    <div className="inline-flex items-center gap-3 self-start rounded-full border border-line bg-white py-1.5 pr-6 pl-1.5 text-night">
       <Image src={partner.logo} alt="" width={56} height={56} className="size-12 sm:size-14" />
       <span className="flex flex-col leading-tight">
         <span className="text-[13px] text-muted">{label}</span>
@@ -213,14 +216,14 @@ function PartnerBadge({ label }: { label: string }) {
 
 function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
   return (
-    <div role="group" aria-label="Language / Lugha" className="flex shrink-0 rounded-full bg-white/10 p-1">
+    <div role="group" aria-label="Language / Lugha" className="flex shrink-0 rounded-full border border-line bg-white p-1">
       {(["en", "sw"] as const).map((l) => (
         <button
           key={l}
           type="button"
           aria-pressed={lang === l}
           onClick={() => onChange(l)}
-          className={`min-h-9 rounded-full px-3.5 text-sm font-semibold transition-colors ${lang === l ? "bg-volt text-night" : "text-white/80 hover:text-white"}`}
+          className={`min-h-9 rounded-full px-3.5 text-sm font-semibold transition-colors ${lang === l ? "bg-volt text-night" : "text-ink-soft hover:text-ink"}`}
         >
           {l === "en" ? "EN" : "SW"}
           <span className="sr-only">{l === "en" ? " English" : " Kiswahili"}</span>

@@ -9,27 +9,21 @@ import { whatsappLink } from "@/lib/site";
 
 // Hero visual: two Joe Wa EV videos, the second set lower.
 // Phones get one, as two would be too narrow to watch.
-export function HeroVisual() {
+export type HeroVideo = { preview: string; full: string; poster: string; label: string; name: string };
+
+const homeVideos: [HeroVideo, HeroVideo] = [
+  { preview: "/hero-preview.mp4", full: "/joe_wa_ev_video.mp4", poster: "/hero-poster.jpg", label: "Joe Wa EV introduces its electric cars", name: "hero" },
+  { preview: "/fleet-preview.mp4", full: "/joe_wa_ev_video_3.mp4", poster: "/fleet-poster.jpg", label: "A walk along the Joe Wa EV fleet", name: "hero-fleet" },
+];
+
+const cardShadow = "shadow-[0_24px_48px_-20px_rgba(17,24,20,0.45)] sm:w-[230px] lg:w-[220px] xl:w-[260px]";
+
+export function HeroVisual({ videos = homeVideos }: { videos?: [HeroVideo, HeroVideo] }) {
+  const [first, second] = videos;
   return (
     <div className="flex items-start justify-center gap-4 sm:gap-6">
-      <VideoCard
-        preview="/hero-preview.mp4"
-        full="/joe_wa_ev_video.mp4"
-        poster="/hero-poster.jpg"
-        label="Joe Wa EV introduces its electric cars"
-        name="hero"
-        cta="Watch"
-        className="w-[260px] shadow-[0_24px_48px_-20px_rgba(17,24,20,0.45)] sm:w-[230px] lg:w-[220px] xl:w-[260px]"
-      />
-      <VideoCard
-        preview="/fleet-preview.mp4"
-        full="/joe_wa_ev_video_3.mp4"
-        poster="/fleet-poster.jpg"
-        label="A walk along the Joe Wa EV fleet"
-        name="hero-fleet"
-        cta="Watch"
-        className="mt-16 hidden shadow-[0_24px_48px_-20px_rgba(17,24,20,0.45)] sm:block sm:w-[230px] lg:w-[220px] xl:w-[260px]"
-      />
+      <VideoCard {...first} cta="Watch" className={`w-[260px] ${cardShadow}`} />
+      <VideoCard {...second} cta="Watch" className={`mt-16 hidden sm:block ${cardShadow}`} />
     </div>
   );
 }

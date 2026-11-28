@@ -4,8 +4,10 @@ import Link from "next/link";
 
 import { FaqList } from "@/components/faq-list";
 import { InvestorForm } from "@/components/invest/investor-form";
+import { HeroVisual, type HeroVideo } from "@/components/sections";
 import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
 import { VideoCard } from "@/components/video-card";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { investorFaqs } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -36,52 +38,51 @@ const terms = [
   { value: "100%", label: "Contribution refunded on exit" },
 ];
 
+const heroVideos: [HeroVideo, HeroVideo] = [
+  { preview: "/hero-preview.mp4", full: "/joe_wa_ev_video.mp4", poster: "/hero-poster.jpg", label: "Joe Wa EV introduces its electric cars", name: "invest_intro" },
+  { preview: "/cars-preview.mp4", full: "/joe_wa_ev_video_2.mp4", poster: "/cars-poster.jpg", label: "A walk around a Joe Wa EV car", name: "invest_cars" },
+];
+
 export default function InvestPage() {
   return (
     <>
-      <section className="bg-night text-white">
-        <Container className="flex flex-wrap items-center gap-14 py-16 sm:py-24">
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
-            <Eyebrow onDark>Invest with Joe Wa EV</Eyebrow>
-            <h1 className="display text-[52px] leading-[0.95] sm:text-[88px]">Put your money on the road.</h1>
-            <p className="max-w-[540px] text-lg leading-relaxed text-on-night sm:text-xl">
-              Fund an electric car leased to a vetted Nairobi driver. Earn the fixed daily amount in your agreement, paid every Wednesday.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="#register" className={buttonClass("primary", "lg")}>Register interest</Link>
-              <a href={whatsappLink("Hi Joe Wa EV, I'd like to book a call about investing.")} target="_blank" rel="noopener noreferrer" className={buttonClass("outline-light", "lg")}>
-                Book a call
-              </a>
-            </div>
+      {/* Hero: same layout as the homepage hero, with the investment terms above the fold. */}
+      <Container className="flex flex-wrap items-center gap-14 pt-12 pb-16 sm:pt-[72px] sm:pb-[88px]">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
+          <span className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft">
+            <span className="size-2 rounded-full bg-forest" />
+            Invest with Joe Wa EV · Nairobi
+          </span>
+          <h1 className="display text-[44px] leading-[0.95] sm:text-[72px] lg:text-[56px] xl:text-[72px]">
+            <span className="block">Put your money</span>
+            <span className="block">
+              <span className="highlight">on the road.</span>
+            </span>
+          </h1>
+          <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">
+            Fund an electric car leased to a vetted Nairobi driver. Earn the fixed daily amount in your agreement, paid every Wednesday.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="#register" className={buttonClass("primary", "lg")}>
+              Register interest <ArrowRight className="size-[18px]" aria-hidden />
+            </Link>
+            <a href={whatsappLink("Hi Joe Wa EV, I'd like to book a call about investing.")} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "lg")}>
+              <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> Book a call
+            </a>
           </div>
-
-          <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4 rounded-[28px] bg-paper p-6 text-ink shadow-[0_30px_60px_rgba(0,0,0,0.35)]">
-            <div className="flex items-center justify-between">
-              <span className="display text-xl">Your vehicles</span>
-              <span className="text-[13px] text-muted">Investor portal</span>
-            </div>
-            <div className="flex flex-col gap-3.5 rounded-[18px] border border-line bg-white p-5">
-              <div className="flex items-center justify-between">
-                <strong>KDS 214M</strong>
-                <span className="rounded-full bg-ok-bg px-2.5 py-1 text-xs font-semibold text-ok">Leased</span>
+          <dl className="grid w-full max-w-[640px] grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {terms.slice(0, 3).map((term) => (
+              <div key={term.label} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-white p-5 last:odd:col-span-2 sm:last:odd:col-span-1">
+                <dt className="text-[13px] text-muted">{term.label}</dt>
+                <dd className="display tabular whitespace-nowrap text-[26px] leading-none text-ink sm:text-[30px]">{term.value}</dd>
               </div>
-              <dl className="grid grid-cols-3 gap-3 text-[13px]">
-                <div><dt className="text-muted">Your share</dt><dd className="text-[17px] font-semibold">100%</dd></div>
-                <div><dt className="text-muted">Billable days</dt><dd className="text-[17px] font-semibold">6</dd></div>
-                <div><dt className="text-muted">Garage</dt><dd className="text-[17px] font-semibold">KES 0</dd></div>
-              </dl>
-            </div>
-            <div className="flex items-center justify-between gap-3 rounded-[18px] bg-night p-5 text-white">
-              <div>
-                <div className="text-[13px] text-on-night">Next payout</div>
-                <div className="display text-[28px] leading-tight">Wed 2 Dec</div>
-              </div>
-              <span className="text-sm text-volt">Per your agreement</span>
-            </div>
-            <span className="text-xs text-muted">Illustration of the investor portal. Your amounts come from your signed agreement.</span>
-          </div>
-        </Container>
-      </section>
+            ))}
+          </dl>
+        </div>
+        <div className="min-w-0 flex-[1_1_480px]">
+          <HeroVisual videos={heroVideos} />
+        </div>
+      </Container>
 
       <Container className="flex flex-col gap-12 py-20 lg:py-28">
         <SectionTitle eyebrow="How your money works" title="From your M-Pesa to the road, and back every Wednesday." className="max-w-[720px]" />

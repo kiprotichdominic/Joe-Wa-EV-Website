@@ -1,4 +1,4 @@
-import { IdCard, ShieldCheck, Smartphone } from "lucide-react";
+import { ArrowRight, IdCard, ShieldCheck, Smartphone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -7,8 +7,8 @@ import { DriverForm } from "@/components/drive/driver-form";
 import { PlanCards } from "@/components/drive/plan-cards";
 import { PlanProvider } from "@/components/drive/plan-context";
 import { FaqList } from "@/components/faq-list";
+import { HeroVisual, type HeroVideo } from "@/components/sections";
 import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
-import { VideoCard } from "@/components/video-card";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { driverFaqs, kes, plans } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
@@ -51,52 +51,53 @@ const facts = [
   { value: "Free", label: "On Sundays" },
 ];
 
+const heroVideos: [HeroVideo, HeroVideo] = [
+  { preview: "/cars-preview.mp4", full: "/joe_wa_ev_video_2.mp4", poster: "/cars-poster.jpg", label: "A walk around a Joe Wa EV car", name: "cars_tour" },
+  { preview: "/fleet-preview.mp4", full: "/joe_wa_ev_video_3.mp4", poster: "/fleet-poster.jpg", label: "A walk along the Joe Wa EV fleet", name: "hero-fleet" },
+];
+
 const WA_TEXT = "Hi Joe Wa EV, I'd like to drive one of your EVs.";
 
 export default function DrivePage() {
   return (
     <PlanProvider>
-      {/* Hero: price, deposit and both actions above the fold, mirroring /rent-to-own. */}
-      <section className="bg-night text-white">
-        <Container className="flex flex-col gap-8 pt-6 pb-14 sm:pt-10 lg:flex-row lg:items-center lg:gap-14 lg:pb-20">
-          <div className="flex flex-1 flex-col items-start gap-5">
-            <Eyebrow onDark>Lease a vehicle with Joe Wa EV</Eyebrow>
-            <h1 className="display text-[46px] leading-[0.95] sm:text-[76px]">
-              Your own EV for ride-hailing, <span className="text-volt">by the day.</span>
-            </h1>
-            <p className="max-w-[560px] text-base font-semibold text-on-night sm:text-lg">
-              Pick a plan, pay a deposit, get the keys. Then pay daily by M-Pesa, Monday to Saturday.
-            </p>
-            <dl className="grid w-full max-w-[640px] grid-cols-2 gap-2.5 sm:grid-cols-3">
-              {facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col gap-1.5 rounded-2xl bg-white/[0.06] p-5 last:odd:col-span-2 sm:last:odd:col-span-1">
-                  <dt className="text-[13px] text-on-night">{fact.label}</dt>
-                  <dd className="display tabular whitespace-nowrap text-[26px] leading-none text-white sm:text-[30px]">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Link href="#apply" className={buttonClass("primary", "lg")}>Apply to drive</Link>
-              <a
-                href={whatsappLink(WA_TEXT)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClass("outline-light", "lg")}
-              >
-                <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> WhatsApp us
-              </a>
-            </div>
+      {/* Hero: same layout as the homepage hero, with this page's prices above the fold. */}
+      <Container className="flex flex-wrap items-center gap-14 pt-12 pb-16 sm:pt-[72px] sm:pb-[88px]">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
+          <span className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft">
+            <span className="size-2 rounded-full bg-forest" />
+            Lease a vehicle · Nairobi
+          </span>
+          <h1 className="display text-[44px] leading-[0.95] sm:text-[72px] lg:text-[56px] xl:text-[72px]">
+            <span className="block">Lease a vehicle.</span>
+            <span className="block">
+              Pay <span className="highlight">by the day.</span>
+            </span>
+          </h1>
+          <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">
+            Pick a plan, pay a deposit, get the keys. Then pay daily by M-Pesa, Monday to Saturday.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="#apply" className={buttonClass("primary", "lg")}>
+              Apply to drive <ArrowRight className="size-[18px]" aria-hidden />
+            </Link>
+            <a href={whatsappLink(WA_TEXT)} target="_blank" rel="noopener noreferrer" className={buttonClass("outline", "lg")}>
+              <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> WhatsApp us
+            </a>
           </div>
-          <VideoCard
-            preview="/cars-preview.mp4"
-            full="/joe_wa_ev_video_2.mp4"
-            poster="/cars-poster.jpg"
-            label="A walk around a Joe Wa EV car"
-            name="cars_tour"
-            className="mx-auto hidden w-full max-w-[300px] shrink-0 sm:block"
-          />
-        </Container>
-      </section>
+          <dl className="grid w-full max-w-[640px] grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col gap-1.5 rounded-2xl border border-line bg-white p-5 last:odd:col-span-2 sm:last:odd:col-span-1">
+                <dt className="text-[13px] text-muted">{fact.label}</dt>
+                <dd className="display tabular whitespace-nowrap text-[26px] leading-none text-ink sm:text-[30px]">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="min-w-0 flex-[1_1_480px]">
+          <HeroVisual videos={heroVideos} />
+        </div>
+      </Container>
 
       <section id="plans" aria-labelledby="plans-title" className="pt-16 lg:pt-24">
         <Container className="flex flex-col gap-8">
