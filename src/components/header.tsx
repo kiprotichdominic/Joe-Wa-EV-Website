@@ -1,12 +1,12 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Container, Logo, buttonClass } from "@/components/ui";
-import { nav } from "@/lib/site";
+import { nav, site, whatsappLink } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
@@ -41,6 +41,16 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
+          <a
+            href={whatsappLink("Hi Joe Wa EV, I have a question.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 text-[15px] font-medium whitespace-nowrap text-white/90 transition-colors hover:text-volt xl:flex"
+          >
+            <MessageCircle className="size-5 text-volt" strokeWidth={1.75} aria-hidden />
+            <span className="sr-only">WhatsApp us on </span>
+            {site.phone}
+          </a>
           <Link href={cta.href} className={buttonClass("primary")}>
             {cta.label}
           </Link>

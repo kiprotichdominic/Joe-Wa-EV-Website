@@ -1,19 +1,10 @@
-import { ArrowRight, Check, MessageCircle, Zap } from "lucide-react";
+import { ArrowRight, MessageCircle, Zap } from "lucide-react";
 import Link from "next/link";
 
 import { Container, buttonClass } from "@/components/ui";
 import { VideoCard } from "@/components/video-card";
 import { type Step } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
-
-export function CheckItem({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="flex items-center gap-2">
-      <Check className="size-[18px] text-forest" strokeWidth={2.25} aria-hidden />
-      {children}
-    </span>
-  );
-}
 
 // Hero visual: the Joe Wa EV video on a black panel, with the product itself
 // (a driver's paid-up card) floating beside it.

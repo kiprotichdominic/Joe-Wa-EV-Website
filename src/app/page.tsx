@@ -3,15 +3,11 @@ import Link from "next/link";
 
 import { FaqList } from "@/components/faq-list";
 import { HowItWorksTabs } from "@/components/how-it-works-tabs";
-import { CheckItem, CtaBand, HeroVisual } from "@/components/sections";
+import { CarPlans, FeatureStrip, HeroBenefits, StatsBand } from "@/components/home";
+import { CtaBand, HeroVisual } from "@/components/sections";
 import { Chip, Container, SectionTitle, TextLink, buttonClass } from "@/components/ui";
 import { driverFaqs, investorFaqs } from "@/lib/content";
 import { site } from "@/lib/site";
-
-const proof = [
-  { value: "2", label: "Ways to drive: lease or lease to own" },
-  { value: "6 days", label: "Billed a week. Sunday free" },
-];
 
 const why = [
   { icon: Gauge, title: "Cheaper per kilometre", body: "Charging costs a fraction of petrol for the same distance, so more of each trip stays with you." },
@@ -42,27 +38,17 @@ export default function Home() {
               Invest in a vehicle
             </Link>
           </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-ink-soft">
-            <CheckItem>No late penalties</CheckItem>
-            <CheckItem>Pay from your phone</CheckItem>
-            <CheckItem>SMS receipt every time</CheckItem>
-          </div>
-          <dl aria-label="Key facts" className="grid grid-cols-2 gap-6 border-t border-line pt-7">
-            {proof.map((p) => (
-              <div key={p.label} className="flex flex-col-reverse gap-1.5 border-l-2 border-volt pl-4">
-                <dt className="text-[15px] text-ink-soft">{p.label}</dt>
-                <dd className="display tabular text-[40px] leading-none text-ink">{p.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <HeroBenefits />
         </div>
         <div className="min-w-0 flex-[1_1_480px]">
           <HeroVisual />
         </div>
       </Container>
 
+      <FeatureStrip />
+
       <Container className="flex flex-col gap-10 pt-20 pb-14 lg:pt-28">
-        <SectionTitle eyebrow="Two ways in" title="One car. Two ways to earn." />
+        <SectionTitle eyebrow="Two ways in" title="One car. Two ways to earn." rule />
         <div className="grid gap-6 md:grid-cols-2">
           <Link href="/drive" className="group flex flex-col gap-7 rounded-[28px] border border-line bg-white p-8 transition-transform hover:-translate-y-0.5 sm:p-10">
             <div className="flex items-start justify-between">
@@ -107,8 +93,13 @@ export default function Home() {
         </div>
       </Container>
 
+      <Container className="flex flex-col gap-10 py-14">
+        <SectionTitle eyebrow="Our electric cars" title="Pick your range. Pick your plan." rule />
+        <CarPlans />
+      </Container>
+
       <Container className="pt-14 pb-20 lg:pb-28">
-        <HowItWorksTabs title={<SectionTitle eyebrow="How it works" title="On the road in four steps." />} />
+        <HowItWorksTabs title={<SectionTitle eyebrow="How it works" title="On the road in four steps." rule />} />
       </Container>
 
       <section className="border-y border-line bg-white">
@@ -132,6 +123,8 @@ export default function Home() {
           </ul>
         </Container>
       </section>
+
+      <StatsBand />
 
       <Container className="flex flex-wrap gap-14 py-20 lg:py-28">
         <div className="flex flex-[1_1_300px] flex-col items-start gap-4">

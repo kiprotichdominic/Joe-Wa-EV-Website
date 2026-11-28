@@ -20,8 +20,8 @@ export const ownership: {
 
 // The id is the value the Leads API stores as preferred_plan.
 export const rtoPlans: Plan[] = [
-  { id: "Option B", name: "Slow charger", rate: 3000, deposit: 50000, charger: "Slow", rangeKm: 205, current: true },
-  { id: "Fast", name: "Fast charger", rate: 3900, deposit: 50000, charger: "Fast", rangeKm: 285 },
+  { id: "Option B", name: "Slow charger", model: "Henry 205", rate: 3000, deposit: 50000, charger: "Slow", rangeKm: 205, current: true },
+  { id: "Fast", name: "Fast charger", model: "Henry 285", rate: 3900, deposit: 50000, charger: "Fast", rangeKm: 285 },
 ];
 
 const minRate = Math.min(...rtoPlans.map((p) => p.rate));

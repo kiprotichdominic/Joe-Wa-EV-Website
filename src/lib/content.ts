@@ -7,6 +7,8 @@ export type PlanId = "Option B" | "Fast";
 export type Plan = {
   id: PlanId;
   name: string;
+  model: string; // car model shown on the homepage cards
+  image?: string; // car photo in /public
   rate: number; // KES per billable day
   deposit: number; // KES
   charger: "Slow" | "Fast";
@@ -17,8 +19,8 @@ export type Plan = {
 // Lease plans (/drive). The id is the value the Leads API stores as preferred_plan.
 // Rent-to-own has its own figures in rent-to-own.ts.
 export const plans: Plan[] = [
-  { id: "Option B", name: "Slow charge", rate: 2900, deposit: 10000, charger: "Slow", rangeKm: 205, current: true },
-  { id: "Fast", name: "Fast charge", rate: 3800, deposit: 15000, charger: "Fast", rangeKm: 285 },
+  { id: "Option B", name: "Slow charge", model: "Henry 205", image: "/cars/henry-205.png", rate: 2900, deposit: 10000, charger: "Slow", rangeKm: 205, current: true },
+  { id: "Fast", name: "Fast charge", model: "Henry 285", image: "/cars/henry-285.png", rate: 3800, deposit: 15000, charger: "Fast", rangeKm: 285 },
 ];
 
 export const BILLABLE_DAYS_PER_WEEK = 6; // Sundays are not billed (§1.5)

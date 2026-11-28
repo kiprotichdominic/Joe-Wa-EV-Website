@@ -38,17 +38,20 @@ export function SectionTitle({
   onDark = false,
   className = "",
   as: Tag = "h2",
+  rule = false,
 }: {
   eyebrow?: string;
   title: React.ReactNode;
   onDark?: boolean;
   className?: string;
   as?: "h1" | "h2";
+  rule?: boolean; // short volt bar under the title
 }) {
   return (
     <div className={`flex flex-col gap-3 ${className}`}>
       {eyebrow && <Eyebrow onDark={onDark}>{eyebrow}</Eyebrow>}
       <Tag className="display text-[34px] leading-[1.02] sm:text-5xl">{title}</Tag>
+      {rule && <span aria-hidden className="mt-1 h-1 w-16 rounded-full bg-volt" />}
     </div>
   );
 }
