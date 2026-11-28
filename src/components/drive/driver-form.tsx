@@ -10,9 +10,13 @@ import { sendLead } from "@/lib/leads";
 import { whatsappLink } from "@/lib/site";
 import { track } from "@/lib/track";
 
+import { driverFormCopy, type DriverFormCopy } from "./driver-form-copy";
 import { usePlan } from "./plan-context";
 
-export function DriverForm() {
+// `source` tags campaign traffic (e.g. a QR flyer). The leads API doesn't store it,
+// so it goes to analytics and into any WhatsApp hand-off where staff can see it.
+export function DriverForm({ copy = driverFormCopy.en, source }: { copy?: DriverFormCopy; source?: string }) {
+  const t = copy;
   const { plan, choose } = usePlan();
   const [f, setF] = useState({ name: "", phone: "", id_number: "", area: "", licence: "yes", deposit: "yes" });
   const [consent, setConsent] = useState(false);
@@ -23,11 +27,13 @@ export function DriverForm() {
   const [fields, setFields] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
   const started = useRef(false);
+  const sourceProps: Record<string, string> = source ? { source } : {};
+  const sourceLine = source ? `\nSource: ${source}` : "";
 
   const set = (k: keyof typeof f) => (v: string) => {
     if (!started.current) {
       started.current = true;
-      track("driver_form_start");
+      track("driver_form_start", sourceProps);
     }
     setF((prev) => ({ ...prev, [k]: v }));
   };
@@ -35,13 +41,14 @@ export function DriverForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const errs: Record<string, string> = {};
-    if (!f.name.trim()) errs.name = "Enter your name.";
-    if (!f.phone.trim()) errs.phone = "Enter your phone number.";
-    if (!f.id_number.trim()) errs.id_number = "Enter your ID number.";
-    if (!f.area.trim()) errs.area = "Tell us where you drive.";
-    if (!consent) errs.consent = "Please agree so we can contact you.";
+    if (!f.name.trim()) errs.name = t.errName;
+    if (!f.phone.trim()) errs.phone = t.errPhone;
+    if (!f.id_number.trim()) errs.id_number = t.errId;
+    if (!f.area.trim()) errs.area = t.errArea;
+    if (!consent) errs.consent = t.errConsent;
     setFields(errs);
     setMessage("");
+    setFallback(false);
     if (Object.keys(errs).length) return;
 
     setBusy(true);
@@ -59,11 +66,11 @@ export function DriverForm() {
     });
     setBusy(false);
     if (result.ok) {
-      track("driver_form_submit", { plan: plan.id });
+      track("driver_form_submit", { plan: plan.id, ...sourceProps });
       setDone(true);
       return;
     }
-    setMessage(result.message);
+    setMessage(result.fallback ? t.unavailable : result.message);
     setFallback(!!result.fallback);
     setFields(toFieldErrors(result.fields));
   }
@@ -74,12 +81,15 @@ export function DriverForm() {
         <span className="flex size-20 items-center justify-center rounded-full bg-volt">
           <CircleCheck className="size-10 text-night" aria-hidden />
         </span>
-        <h3 className="display text-4xl">Asante, {f.name.split(" ")[0]}!</h3>
-        <p className="max-w-md text-[17px] leading-relaxed text-ink-soft">
-          We&apos;ll call you on {f.phone} within one working day about the {plan.name} plan. Keep your ID and licence handy.
-        </p>
-        <a href={whatsappLink("Hi Joe Wa EV, I just applied to drive.")} className="font-semibold text-forest underline" target="_blank" rel="noopener noreferrer">
-          Questions now? WhatsApp us
+        <h3 className="display text-4xl">{t.thanks(f.name.split(" ")[0])}</h3>
+        <p className="max-w-md text-[17px] leading-relaxed text-ink-soft">{t.doneBody(f.phone, plan.name)}</p>
+        <a
+          href={whatsappLink(`Hi Joe Wa EV, I just applied to drive.${sourceLine}`)}
+          className="font-semibold text-forest underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.doneWhatsapp}
         </a>
       </div>
     );
@@ -88,51 +98,52 @@ export function DriverForm() {
   return (
     <form onSubmit={submit} noValidate className="relative flex flex-col gap-5 rounded-[28px] border border-line bg-white p-6 sm:p-10">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Full name" error={fields.name}>
-          <input className={inputClass} value={f.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" placeholder="As on your ID" aria-invalid={!!fields.name} />
+        <Field label={t.name} error={fields.name}>
+          <input className={inputClass} value={f.name} onChange={(e) => set("name")(e.target.value)} autoComplete="name" placeholder={t.namePlaceholder} aria-invalid={!!fields.name} />
         </Field>
-        <Field label="Phone (M-Pesa)" error={fields.phone} hint="The number you pay with">
+        <Field label={t.phone} error={fields.phone} hint={t.phoneHint}>
           <input className={inputClass} value={f.phone} onChange={(e) => set("phone")(e.target.value)} placeholder="0712 345 678" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!fields.phone} />
         </Field>
-        <Field label="National ID number" error={fields.id_number}>
-          <input className={inputClass} value={f.id_number} onChange={(e) => set("id_number")(e.target.value)} placeholder="e.g. 12345678" inputMode="numeric" aria-invalid={!!fields.id_number} />
+        <Field label={t.idNumber} error={fields.id_number}>
+          <input className={inputClass} value={f.id_number} onChange={(e) => set("id_number")(e.target.value)} placeholder={t.idPlaceholder} inputMode="numeric" aria-invalid={!!fields.id_number} />
         </Field>
-        <Field label="Area you drive in" error={fields.area}>
-          <input className={inputClass} value={f.area} onChange={(e) => set("area")(e.target.value)} placeholder="e.g. Kasarani" aria-invalid={!!fields.area} />
+        <Field label={t.area} error={fields.area}>
+          <input className={inputClass} value={f.area} onChange={(e) => set("area")(e.target.value)} placeholder={t.areaPlaceholder} aria-invalid={!!fields.area} />
         </Field>
       </div>
 
-      <ChoiceGroup legend="Preferred plan">
+      <ChoiceGroup legend={t.plan}>
         {plans.map((p) => (
           <Choice key={p.id} name="plan" value={p.id} checked={plan.id === p.id} onChange={() => choose(p.id, "form")}>
-            {p.name} · {kes(p.rate)}/day
+            {p.name} · {kes(p.rate)}{t.perDay}
           </Choice>
         ))}
       </ChoiceGroup>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <ChoiceGroup legend="Do you hold a driving licence?">
-          <Choice name="licence" value="yes" checked={f.licence === "yes"} onChange={set("licence")}>Yes</Choice>
-          <Choice name="licence" value="no" checked={f.licence === "no"} onChange={set("licence")}>No</Choice>
+        <ChoiceGroup legend={t.licence}>
+          <Choice name="licence" value="yes" checked={f.licence === "yes"} onChange={set("licence")}>{t.yes}</Choice>
+          <Choice name="licence" value="no" checked={f.licence === "no"} onChange={set("licence")}>{t.no}</Choice>
         </ChoiceGroup>
-        <ChoiceGroup legend="Can you pay the deposit now?">
-          <Choice name="deposit" value="yes" checked={f.deposit === "yes"} onChange={set("deposit")}>Yes</Choice>
-          <Choice name="deposit" value="no" checked={f.deposit === "no"} onChange={set("deposit")}>Not yet</Choice>
+        <ChoiceGroup legend={t.deposit}>
+          <Choice name="deposit" value="yes" checked={f.deposit === "yes"} onChange={set("deposit")}>{t.yes}</Choice>
+          <Choice name="deposit" value="no" checked={f.deposit === "no"} onChange={set("deposit")}>{t.notYet}</Choice>
         </ChoiceGroup>
       </div>
 
       <Honeypot value={website} onChange={setWebsite} />
-      <Consent checked={consent} onChange={setConsent} error={fields.consent} />
+      <Consent checked={consent} onChange={setConsent} error={fields.consent} text={t.consent} linkText={t.privacyLink} />
       <FormError
         message={message}
+        buttonLabel={t.sendOnWhatsapp}
         whatsappText={
           fallback
-            ? `Hi Joe Wa EV, I'd like to drive.\nName: ${f.name}\nPhone: ${f.phone}\nID: ${f.id_number}\nArea: ${f.area}\nPlan: ${plan.name}\nLicence: ${f.licence === "yes" ? "Yes" : "No"}\nDeposit ready: ${f.deposit === "yes" ? "Yes" : "Not yet"}`
+            ? `Hi Joe Wa EV, I'd like to drive.\nName: ${f.name}\nPhone: ${f.phone}\nID: ${f.id_number}\nArea: ${f.area}\nPlan: ${plan.name}\nLicence: ${f.licence === "yes" ? "Yes" : "No"}\nDeposit ready: ${f.deposit === "yes" ? "Yes" : "Not yet"}${sourceLine}`
             : undefined
         }
       />
       <button type="submit" disabled={busy} className={buttonClass("primary", "lg", "disabled:opacity-60")}>
-        {busy ? "Sending…" : "Send application"}
+        {busy ? t.sending : t.submit}
       </button>
     </form>
   );

@@ -1,0 +1,73 @@
+// Every string the driver form shows, in English and Swahili.
+// The Swahili should be checked by a native speaker before print runs.
+
+export type Lang = "en" | "sw";
+
+export const driverFormCopy = {
+  en: {
+    name: "Full name",
+    namePlaceholder: "As on your ID",
+    phone: "Phone (M-Pesa)",
+    phoneHint: "The number you pay with",
+    idNumber: "National ID number",
+    idPlaceholder: "e.g. 12345678",
+    area: "Area you drive in",
+    areaPlaceholder: "e.g. Kasarani",
+    plan: "Preferred plan",
+    perDay: "/day",
+    licence: "Do you hold a driving licence?",
+    deposit: "Can you pay the deposit now?",
+    yes: "Yes",
+    no: "No",
+    notYet: "Not yet",
+    submit: "Send application",
+    sending: "Sending…",
+    errName: "Enter your name.",
+    errPhone: "Enter your phone number.",
+    errId: "Enter your ID number.",
+    errArea: "Tell us where you drive.",
+    errConsent: "Please agree so we can contact you.",
+    consent: "I agree that Joe Wa EV may keep these details to contact me, as described in the",
+    privacyLink: "privacy notice",
+    unavailable: "We couldn't send your details just now. Send them to us on WhatsApp instead and we'll call you back.",
+    sendOnWhatsapp: "Send on WhatsApp",
+    thanks: (first: string) => `Asante, ${first}!`,
+    doneBody: (phone: string, plan: string) =>
+      `We'll call you on ${phone} within one working day about the ${plan} plan. Keep your ID and licence handy.`,
+    doneWhatsapp: "Questions now? WhatsApp us",
+  },
+  sw: {
+    name: "Jina kamili",
+    namePlaceholder: "Kama kwenye kitambulisho",
+    phone: "Simu (M-Pesa)",
+    phoneHint: "Namba unayolipia nayo",
+    idNumber: "Namba ya kitambulisho",
+    idPlaceholder: "mf. 12345678",
+    area: "Eneo unaloendeshea",
+    areaPlaceholder: "mf. Kasarani",
+    plan: "Mpango unaoupenda",
+    perDay: "/siku",
+    licence: "Una leseni ya udereva?",
+    deposit: "Unaweza kulipa amana (deposit) sasa?",
+    yes: "Ndiyo",
+    no: "Hapana",
+    notYet: "Bado",
+    submit: "Tuma maombi",
+    sending: "Inatuma…",
+    errName: "Weka jina lako.",
+    errPhone: "Weka namba yako ya simu.",
+    errId: "Weka namba ya kitambulisho.",
+    errArea: "Tuambie unaendeshea wapi.",
+    errConsent: "Tafadhali kubali ili tuweze kuwasiliana nawe.",
+    consent: "Nakubali Joe Wa EV ihifadhi maelezo haya ili kuwasiliana nami, kama ilivyoelezwa kwenye",
+    privacyLink: "taarifa ya faragha",
+    unavailable: "Hatukuweza kutuma maelezo yako sasa hivi. Yatume kwetu kwa WhatsApp na tutakupigia.",
+    sendOnWhatsapp: "Tuma kwa WhatsApp",
+    thanks: (first: string) => `Asante, ${first}!`,
+    doneBody: (phone: string, plan: string) =>
+      `Tutakupigia kwenye ${phone} ndani ya siku moja ya kazi kuhusu mpango wa ${plan}. Kuwa na kitambulisho na leseni yako tayari.`,
+    doneWhatsapp: "Una swali sasa? Tuandikie WhatsApp",
+  },
+} satisfies Record<Lang, unknown>;
+
+export type DriverFormCopy = (typeof driverFormCopy)["en"];

@@ -77,3 +77,6 @@ media-src/
 *.orig
 *~
 .history
+
+# generated QR codes (pnpm qr)
+qr/

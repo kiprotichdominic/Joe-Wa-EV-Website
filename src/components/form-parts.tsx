@@ -73,7 +73,19 @@ export function Honeypot({ value, onChange }: { value: string; onChange: (v: str
   );
 }
 
-export function Consent({ checked, onChange, error }: { checked: boolean; onChange: (v: boolean) => void; error?: string }) {
+export function Consent({
+  checked,
+  onChange,
+  error,
+  text = "I agree that Joe Wa EV may keep these details to contact me, as described in the",
+  linkText = "privacy notice",
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  error?: string;
+  text?: string;
+  linkText?: string;
+}) {
   return (
     <div className="flex flex-col gap-1.5">
       <label className="flex items-start gap-3 text-sm leading-normal text-ink-soft">
@@ -85,9 +97,9 @@ export function Consent({ checked, onChange, error }: { checked: boolean; onChan
           aria-invalid={!!error}
         />
         <span>
-          I agree that Joe Wa EV may keep these details to contact me, as described in the{" "}
+          {text}{" "}
           <Link href="/privacy" target="_blank" className="font-medium text-forest underline">
-            privacy notice
+            {linkText}
           </Link>
           .
         </span>
@@ -99,7 +111,15 @@ export function Consent({ checked, onChange, error }: { checked: boolean; onChan
 
 // Form-level error. When the leads API is missing or down, `whatsappText` turns it
 // into a WhatsApp hand-off carrying what the person typed, so the lead isn't lost.
-export function FormError({ message, whatsappText }: { message: string; whatsappText?: string }) {
+export function FormError({
+  message,
+  whatsappText,
+  buttonLabel = "Send on WhatsApp",
+}: {
+  message: string;
+  whatsappText?: string;
+  buttonLabel?: string;
+}) {
   if (!message) return null;
   return (
     <div role="alert" className="flex flex-col gap-3 rounded-xl bg-[#fbe7e2] px-4 py-3 text-sm text-bad">
@@ -111,7 +131,7 @@ export function FormError({ message, whatsappText }: { message: string; whatsapp
           rel="noopener noreferrer"
           className="flex min-h-11 items-center justify-center rounded-full bg-forest px-5 font-semibold text-white hover:bg-forest-hover"
         >
-          Send on WhatsApp
+          {buttonLabel}
         </a>
       )}
     </div>

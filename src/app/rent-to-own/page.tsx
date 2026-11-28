@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+
+import { RentToOwnPage } from "@/components/rent-to-own/rent-to-own-page";
+import { kes, plans } from "@/lib/content";
+
+const minRate = Math.min(...plans.map((p) => p.rate));
+
+export const metadata: Metadata = {
+  title: "Rent to own an EV for Uber and Bolt",
+  description: `Drive an electric car for ride-hailing in Nairobi from KES ${kes(minRate)} a day and own it at the end of your contract. Sundays free, pay by M-Pesa. Apply in two minutes.`,
+  alternates: { canonical: "/rent-to-own" },
+  openGraph: { title: "Rent to own an EV · Joe Wa EV", url: "/rent-to-own" },
+};
+
+export default function Page() {
+  return <RentToOwnPage />;
+}

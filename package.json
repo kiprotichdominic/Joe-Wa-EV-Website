@@ -7,7 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start -p 3001",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "qr": "node scripts/qr.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.72.0",
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "qrcode": "1.5.4",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

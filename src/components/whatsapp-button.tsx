@@ -9,13 +9,14 @@ import { whatsappLink } from "@/lib/site";
 const messages: Record<string, string> = {
   "/invest": "Hi Joe Wa EV, I'd like to know more about investing in an EV.",
   "/drive": "Hi Joe Wa EV, I'd like to drive one of your EVs.",
+  "/rent-to-own": "Hi Joe Wa EV, I saw your rent-to-own offer and I'd like to drive.",
 };
 
 export function WhatsAppButton() {
   const pathname = usePathname();
   const text = messages[pathname] ?? "Hi Joe Wa EV, I have a question.";
-  // On the Drive page the phone gets a sticky Apply bar, so the button sits above it.
-  const lift = pathname === "/drive" ? "bottom-24 lg:bottom-6" : "bottom-6";
+  // On the Drive and rent-to-own pages the phone gets a sticky Apply bar, so the button sits above it.
+  const lift = pathname === "/drive" || pathname === "/rent-to-own" ? "bottom-24 lg:bottom-6" : "bottom-6";
 
   return (
     <a
