@@ -4,6 +4,7 @@ import { Barlow_Condensed, Geist } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
+import { LanguageProvider } from "@/components/language";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/lib/site";
 
@@ -39,8 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-volt focus:px-4 focus:py-2 focus:font-semibold">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
+        <LanguageProvider>
+          <Header />
+          <main id="main">{children}</main>
+        </LanguageProvider>
         <Footer />
         <WhatsAppButton />
         <JsonLd

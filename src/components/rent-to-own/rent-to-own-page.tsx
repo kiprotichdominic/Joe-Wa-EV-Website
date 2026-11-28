@@ -5,9 +5,10 @@ import { ArrowRight, Check, IdCard, ShieldCheck, Smartphone } from "lucide-react
 import { useEffect, useState } from "react";
 
 import { DriverForm } from "@/components/drive/driver-form";
-import { driverFormCopy, type Lang } from "@/components/drive/driver-form-copy";
+import { driverFormCopy } from "@/components/drive/driver-form-copy";
 import { PlanProvider, usePlan } from "@/components/drive/plan-context";
 import { FaqList } from "@/components/faq-list";
+import { useLanguage } from "@/components/language";
 import { PlanCard } from "@/components/plan-card";
 import { HeroVisual, StepGrid, type HeroVideo } from "@/components/sections";
 import { Container, Eyebrow, SectionTitle, buttonClass } from "@/components/ui";
@@ -22,7 +23,6 @@ const heroVideos: [HeroVideo, HeroVideo] = [
   { preview: "/fleet-preview.mp4", full: "/joe_wa_ev_video_3.mp4", poster: "/fleet-poster.jpg", label: "A walk along the Joe Wa EV fleet", name: "rto_fleet" },
 ];
 
-const LANG_KEY = "jwe-lang";
 const infoIcons = [IdCard, Smartphone, ShieldCheck];
 
 // QR codes carry ?src=<flyer-or-location>; keep it short and safe to show staff.
@@ -30,31 +30,21 @@ const cleanSource = (raw: string | null) =>
   raw?.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || undefined;
 
 export function RentToOwnPage() {
-  const [lang, setLang] = useState<Lang>("en");
+  const { lang, ready } = useLanguage();
   const [source, setSource] = useState<string>();
 
-  // Read ?lang= and ?src= after mount so the page itself stays static.
+  // Read ?src= after mount so the page itself stays static.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const fromUrl = params.get("lang");
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem(LANG_KEY);
-    } catch {}
-    const initial = fromUrl === "sw" || fromUrl === "en" ? fromUrl : saved === "sw" ? "sw" : "en";
-    const src = cleanSource(params.get("src"));
-    setLang(initial);
-    setSource(src);
-    track("rto_view", { lang: initial, ...(src && { source: src }) });
+    setSource(cleanSource(new URLSearchParams(window.location.search).get("src")));
   }, []);
 
-  const switchLang = (next: Lang) => {
-    setLang(next);
-    try {
-      localStorage.setItem(LANG_KEY, next);
-    } catch {}
-    track("rto_language", { lang: next });
-  };
+  // Log the view once the language provider has read ?lang=.
+  useEffect(() => {
+    if (!ready) return;
+    const src = cleanSource(new URLSearchParams(window.location.search).get("src"));
+    track("rto_view", { lang, ...(src && { source: src }) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when ready
+  }, [ready]);
 
   const t = rentToOwnCopy[lang];
   const waText = `${t.whatsappText}${source ? `\nSource: ${source}` : ""}`;
@@ -62,16 +52,13 @@ export function RentToOwnPage() {
   return (
     <PlanProvider>
       <div lang={lang === "sw" ? "sw" : "en-KE"}>
-        {/* Hero: same layout as the homepage hero, with the language toggle and partner badge. */}
+        {/* Hero: same layout as the homepage hero, with the partner badge. */}
         <Container className="flex flex-wrap items-center gap-14 pt-12 pb-16 sm:pt-[72px] sm:pb-[88px]">
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-7">
-            <div className="flex w-full flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft">
-                <span className="size-2 rounded-full bg-forest" />
-                {t.eyebrow}
-              </span>
-              <LangToggle lang={lang} onChange={switchLang} />
-            </div>
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft">
+              <span className="size-2 rounded-full bg-forest" />
+              {t.eyebrow}
+            </span>
             <h1 className="display text-[44px] leading-[0.95] sm:text-[72px] lg:text-[56px] xl:text-[72px]">
               <span className="block">{t.title[0]}</span>
               <span className="block">
@@ -210,25 +197,6 @@ function PartnerBadge({ label }: { label: string }) {
         <span className="text-[13px] text-muted">{label}</span>
         <span className="text-lg font-bold sm:text-xl">{partner.name}</span>
       </span>
-    </div>
-  );
-}
-
-function LangToggle({ lang, onChange }: { lang: Lang; onChange: (l: Lang) => void }) {
-  return (
-    <div role="group" aria-label="Language / Lugha" className="flex shrink-0 rounded-full border border-line bg-white p-1">
-      {(["en", "sw"] as const).map((l) => (
-        <button
-          key={l}
-          type="button"
-          aria-pressed={lang === l}
-          onClick={() => onChange(l)}
-          className={`min-h-9 rounded-full px-3.5 text-sm font-semibold transition-colors ${lang === l ? "bg-volt text-night" : "text-ink-soft hover:text-ink"}`}
-        >
-          {l === "en" ? "EN" : "SW"}
-          <span className="sr-only">{l === "en" ? " English" : " Kiswahili"}</span>
-        </button>
-      ))}
     </div>
   );
 }

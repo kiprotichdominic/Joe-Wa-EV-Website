@@ -4,6 +4,7 @@ import { CircleCheck } from "lucide-react";
 import { useRef, useState } from "react";
 
 import { Choice, ChoiceGroup, Consent, Field, FormError, Honeypot, inputClass, toFieldErrors } from "@/components/form-parts";
+import { useLanguage } from "@/components/language";
 import { buttonClass } from "@/components/ui";
 import { kes, plans as allPlans, type Plan } from "@/lib/content";
 import { sendLead } from "@/lib/leads";
@@ -19,7 +20,7 @@ import { usePlan } from "./plan-context";
 const ID_NOT_ASKED = "Not asked";
 
 export function DriverForm({
-  copy = driverFormCopy.en,
+  copy,
   source,
   plans = allPlans,
   askIdNumber = true,
@@ -29,7 +30,8 @@ export function DriverForm({
   plans?: Plan[];
   askIdNumber?: boolean;
 }) {
-  const t = copy;
+  const { lang } = useLanguage();
+  const t = copy ?? driverFormCopy[lang];
   const { plan, choose } = usePlan();
   const [f, setF] = useState({ name: "", phone: "", id_number: "", area: "", licence: "yes", deposit: "yes" });
   const [consent, setConsent] = useState(false);
