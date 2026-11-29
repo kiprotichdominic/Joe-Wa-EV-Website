@@ -61,7 +61,7 @@ export function CtaBand({
           <h2 className="display text-[44px] leading-none text-white sm:text-[60px]">{title}</h2>
           <p className="text-lg text-on-night">{body}</p>
         </div>
-        <div className="relative flex flex-wrap gap-3">
+        <div className="relative grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap">
           <Link href={primary.href} className={buttonClass("primary", "lg")}>
             {primary.label}
             <ArrowRight className="size-[18px]" aria-hidden />

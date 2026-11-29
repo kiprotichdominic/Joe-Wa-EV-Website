@@ -62,7 +62,7 @@ export default function InvestPage() {
           <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">
             Fund an electric car leased to a vetted Nairobi driver. Earn the fixed daily amount in your agreement, paid every Wednesday.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid gap-3 sm:flex sm:flex-wrap">
             <Link href="#register" className={buttonClass("primary", "lg")}>
               Register interest <ArrowRight className="size-[18px]" aria-hidden />
             </Link>

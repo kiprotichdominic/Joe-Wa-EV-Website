@@ -14,7 +14,7 @@ const minRate = Math.min(...plans.map((p) => p.rate));
 // Where people who hit a dead link were most likely trying to go.
 const destinations = [
   { icon: Car, title: "Lease a vehicle", body: `Drive for Uber and Bolt, from KES ${kes(minRate)} a day`, href: "/lease-a-vehicle" },
-  { icon: KeyRound, title: "Lease to own", body: "Pay daily and the car becomes yours", href: "/rent-to-own" },
+  { icon: KeyRound, title: "Lease to own", body: "Pay daily and the car becomes yours", href: "/lease-to-own" },
   { icon: TrendingUp, title: "Invest", body: "Fund an EV and earn every Wednesday", href: "/invest" },
 ];
 
@@ -27,7 +27,7 @@ export default function NotFound() {
         <p className="max-w-[460px] text-lg leading-relaxed text-ink-soft">
           The page you&apos;re looking for has moved or never existed. Try one of these, or ask us on WhatsApp.
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="grid gap-3 sm:flex sm:flex-wrap">
           <Link href="/" className={buttonClass("primary")}>Back to home</Link>
           <a
             href={whatsappLink("Hi Joe Wa EV, I couldn't find a page on your website.")}

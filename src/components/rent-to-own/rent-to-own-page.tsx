@@ -18,6 +18,12 @@ import { ownership, rentToOwnCopy, rtoPlans } from "@/lib/rent-to-own";
 import { partner, whatsappLink } from "@/lib/site";
 import { track } from "@/lib/track";
 
+// Lease-to-own applications are shared with the partner, so consent names them (privacy notice: "Who we share it with").
+const rtoConsent = {
+  en: `I agree that Joe Wa EV may keep these details to contact me, and share them with ${partner.name} for my lease-to-own application, as described in the`,
+  sw: `Nakubali Joe Wa EV ihifadhi maelezo haya ili kuwasiliana nami, na kuyashiriki na ${partner.name} kwa maombi yangu ya kodisha hadi umiliki, kama ilivyoelezwa kwenye`,
+};
+
 const heroVideos: [HeroVideo, HeroVideo] = [
   { preview: "/rto-preview.mp4", full: "/joe_wa_ev_video_5.mp4", poster: "/rto-poster.jpg", label: "A Joe Wa EV presenter at an EV charging station", name: "rto_charging" },
   { preview: "/fleet-preview.mp4", full: "/joe_wa_ev_video_3.mp4", poster: "/fleet-poster.jpg", label: "A walk along the Joe Wa EV fleet", name: "rto_fleet" },
@@ -66,7 +72,7 @@ export function RentToOwnPage() {
               </span>
             </h1>
             <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">{t.tagline}</p>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid gap-3 sm:flex sm:flex-wrap">
               <a href="#apply" onClick={() => track("rto_cta", { place: "hero" })} className={buttonClass("primary", "lg")}>
                 {t.apply} <ArrowRight className="size-[18px]" aria-hidden />
               </a>
@@ -74,7 +80,7 @@ export function RentToOwnPage() {
                 href={whatsappLink(waText)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => track("whatsapp_click", { page: "/rent-to-own", ...(source && { source }) })}
+                onClick={() => track("whatsapp_click", { page: "/lease-to-own", ...(source && { source }) })}
                 className={buttonClass("outline", "lg")}
               >
                 <WhatsAppIcon className="size-5" strokeWidth={1.75} aria-hidden /> {t.whatsapp}
@@ -163,7 +169,7 @@ export function RentToOwnPage() {
               </a>
             </div>
             <div className="min-w-0 flex-[1.3_1_520px]">
-              <DriverForm copy={driverFormCopy[lang]} source={source ? `rto-${source}` : "rto"} plans={rtoPlans} askIdNumber={false} />
+              <DriverForm copy={{ ...driverFormCopy[lang], consent: rtoConsent[lang] }} source={source ? `rto-${source}` : "rto"} plans={rtoPlans} askIdNumber={false} />
             </div>
           </Container>
         </section>

@@ -1,4 +1,4 @@
-// Rent-to-own campaign page (/rent-to-own), reached mostly by QR code from flyers.
+// Rent-to-own campaign page (/lease-to-own), reached mostly by QR code from flyers.
 // Rent-to-own rates and deposits differ from the lease plans on /lease-a-vehicle.
 // Swahili should be checked by a native speaker before print runs.
 
@@ -121,7 +121,7 @@ export const rentToOwnCopy: Record<Lang, Copy> = {
           "SMS receipt with your paid-up-to date",
         ],
       },
-      { title: "If you fall behind", items: ["An SMS reminder after one day", "A call from our team after two days", "We agree a way forward together"] },
+      { title: "If you fall behind", items: ["No late penalties", "An SMS reminder after one day", "A call from our team after two days", "We agree a way forward together"] },
     ],
     formEyebrow: "Apply",
     formTitle: "Two minutes. Then we call you.",
@@ -142,7 +142,7 @@ export const rentToOwnCopy: Record<Lang, Copy> = {
       },
       {
         q: "What happens if I fall behind?",
-        a: "We send an SMS reminder after one day, and our team calls you after two days to agree a way forward.",
+        a: "There are no late penalties. We send an SMS reminder after one day, and our team calls you after two days to agree a way forward.",
       },
       {
         q: "Do I get my deposit back?",
@@ -207,7 +207,7 @@ export const rentToOwnCopy: Record<Lang, Copy> = {
       },
       {
         title: "Ukichelewa kulipa",
-        items: ["Ujumbe wa SMS baada ya siku moja", "Simu kutoka kwa timu yetu baada ya siku mbili", "Tunakubaliana njia ya kusonga mbele pamoja"],
+        items: ["Hakuna faini za kuchelewa", "Ujumbe wa SMS baada ya siku moja", "Simu kutoka kwa timu yetu baada ya siku mbili", "Tunakubaliana njia ya kusonga mbele pamoja"],
       },
     ],
     formEyebrow: "Tuma maombi",
@@ -229,7 +229,7 @@ export const rentToOwnCopy: Record<Lang, Copy> = {
       },
       {
         q: "Nini kinatokea nikichelewa kulipa?",
-        a: "Tunakutumia SMS baada ya siku moja, na timu yetu inakupigia baada ya siku mbili ili tukubaliane njia ya kusonga mbele.",
+        a: "Hakuna faini za kuchelewa. Tunakutumia SMS baada ya siku moja, na timu yetu inakupigia baada ya siku mbili ili tukubaliane njia ya kusonga mbele.",
       },
       {
         q: "Nitarudishiwa amana yangu?",

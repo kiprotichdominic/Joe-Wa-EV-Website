@@ -34,7 +34,27 @@ export const site = {
   rentToOwnAccount: "446846",
 } as const;
 
-// Lease-to-own partner, shown on /rent-to-own.
+// Company facts used by /privacy and /terms. null = not yet confirmed by Joe Wa EV
+// (docs/launch-questions.md); the pages show "to be confirmed" and a draft banner until all are set.
+export const legal: {
+  name: string | null; // registered company name, e.g. "Joe Wa EV Limited"
+  registeredAddress: string | null;
+  odpcNumber: string | null; // ODPC data controller registration number
+  customerRetentionYears: number | null; // how long customer contracts and payment records are kept
+  pricesIncludeVat: boolean | null; // whether the daily rates and deposits shown include VAT
+  updated: string; // shown as "Last updated" on both pages
+} = {
+  name: null,
+  registeredAddress: null,
+  odpcNumber: null,
+  customerRetentionYears: null,
+  pricesIncludeVat: null,
+  updated: "29 November 2026",
+};
+
+export const legalComplete = Object.values(legal).every((v) => v !== null);
+
+// Lease-to-own partner, shown on /lease-to-own.
 export const partner = {
   name: "Rideence",
   // Symbol cropped from rideence-logo.png; the full logo's wordmark is unreadable at badge size.
@@ -45,7 +65,7 @@ export const whatsappLink = (text: string) => `${site.whatsapp}?text=${encodeURI
 
 export const nav = [
   { href: "/lease-a-vehicle", label: "Lease a vehicle" },
-  { href: "/rent-to-own", label: "Lease to own" },
+  { href: "/lease-to-own", label: "Lease to own" },
   { href: "/invest", label: "Invest" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/about", label: "About" },

@@ -77,7 +77,7 @@ export default function DrivePage() {
           <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">
             Pick a plan, pay a deposit, get the keys. Then pay daily by M-Pesa, Monday to Saturday.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid gap-3 sm:flex sm:flex-wrap">
             <Link href="#apply" className={buttonClass("primary", "lg")}>
               Apply to drive <ArrowRight className="size-[18px]" aria-hidden />
             </Link>

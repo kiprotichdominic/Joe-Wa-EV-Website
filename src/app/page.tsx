@@ -31,9 +31,9 @@ export default function Home() {
             </span>
           </h1>
           <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft sm:text-xl">
-            Lease an electric car for Uber and Bolt, or <Link href="/rent-to-own" className="font-semibold text-ink underline underline-offset-4">rent to own</Link> one. Pay by M-Pesa, any day. Sundays are on us.
+            Lease an electric car for Uber and Bolt, or <Link href="/lease-to-own" className="font-semibold text-ink underline underline-offset-4">rent to own</Link> one. Pay by M-Pesa, any day. Sundays are on us.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="grid gap-3 sm:flex sm:flex-wrap">
             <Link href="/lease-a-vehicle#apply" className={buttonClass("primary", "lg")}>
               Apply to drive <ArrowRight className="size-[18px]" aria-hidden />
             </Link>

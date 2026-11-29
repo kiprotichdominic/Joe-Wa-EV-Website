@@ -26,6 +26,7 @@ const columns = [
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
       { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
     ],
   },
 ];
@@ -60,7 +61,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-sm text-on-night-soft">
+        <div className="flex flex-col gap-2 border-t sm:flex-row sm:flex-wrap sm:justify-between sm:gap-4 border-white/10 pt-6 text-sm text-on-night-soft">
           <span>© {new Date().getFullYear()} Joe Wa EV</span>
           <span>Your data is handled under the Kenya Data Protection Act, 2019.</span>
           <span>

@@ -9,8 +9,8 @@ const minRate = Math.min(...rtoPlans.map((p) => p.rate));
 export const metadata: Metadata = {
   title: "Lease to own an EV for Uber and Bolt",
   description: `Drive an electric car for ride-hailing in Nairobi from KES ${kes(minRate)} a day and own it at the end of your contract. Sundays free, pay by M-Pesa. Apply in two minutes.`,
-  alternates: { canonical: "/rent-to-own" },
-  openGraph: { title: "Lease to own an EV · Joe Wa EV", url: "/rent-to-own" },
+  alternates: { canonical: "/lease-to-own" },
+  openGraph: { title: "Lease to own an EV · Joe Wa EV", url: "/lease-to-own" },
 };
 
 export default function Page() {

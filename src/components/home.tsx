@@ -33,7 +33,7 @@ export function HeroBenefits() {
 
 const features = [
   { icon: Car, title: "Lease", body: "Drive for Uber and Bolt", href: "/lease-a-vehicle" },
-  { icon: KeyRound, title: "Lease to own", body: "The car becomes yours", href: "/rent-to-own" },
+  { icon: KeyRound, title: "Lease to own", body: "The car becomes yours", href: "/lease-to-own" },
   { icon: Smartphone, title: "Pay by M-Pesa", body: "SMS receipt every time", href: "/how-it-works" },
   { icon: Headset, title: "Driver support", body: site.hours, href: "/contact" },
 ];
@@ -89,7 +89,7 @@ export function CarPlans() {
                 <Link href="/lease-a-vehicle#plans" className={buttonClass("forest", "md", "flex-1")}>
                   Lease <ArrowRight className="size-4" aria-hidden />
                 </Link>
-                <Link href="/rent-to-own#plans" className={buttonClass("outline", "md", "flex-1")}>
+                <Link href="/lease-to-own#plans" className={buttonClass("outline", "md", "flex-1")}>
                   Lease to own
                 </Link>
               </div>
