@@ -52,7 +52,7 @@ const facts = [
 ];
 
 const heroVideos: [HeroVideo, HeroVideo] = [
-  { preview: "/cars-preview.mp4", full: "/joe_wa_ev_video_2.mp4", poster: "/cars-poster.jpg", label: "A walk around a Joe Wa EV car", name: "cars_tour" },
+  { preview: "/lease-preview.mp4", full: "/joe_wa_ev_video_4.mp4", poster: "/lease-poster.jpg", label: "A Joe Wa EV presenter beside one of our cars", name: "lease_tour" },
   { preview: "/fleet-preview.mp4", full: "/joe_wa_ev_video_3.mp4", poster: "/fleet-poster.jpg", label: "A walk along the Joe Wa EV fleet", name: "hero-fleet" },
 ];
 

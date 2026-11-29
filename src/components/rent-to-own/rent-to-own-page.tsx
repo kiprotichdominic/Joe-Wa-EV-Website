@@ -19,7 +19,7 @@ import { partner, whatsappLink } from "@/lib/site";
 import { track } from "@/lib/track";
 
 const heroVideos: [HeroVideo, HeroVideo] = [
-  { preview: "/cars-preview.mp4", full: "/joe_wa_ev_video_2.mp4", poster: "/cars-poster.jpg", label: "A walk around a Joe Wa EV car", name: "rto_cars_tour" },
+  { preview: "/rto-preview.mp4", full: "/joe_wa_ev_video_5.mp4", poster: "/rto-poster.jpg", label: "A Joe Wa EV presenter at an EV charging station", name: "rto_charging" },
   { preview: "/fleet-preview.mp4", full: "/joe_wa_ev_video_3.mp4", poster: "/fleet-poster.jpg", label: "A walk along the Joe Wa EV fleet", name: "rto_fleet" },
 ];
 
