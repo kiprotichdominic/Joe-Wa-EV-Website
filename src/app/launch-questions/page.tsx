@@ -69,7 +69,13 @@ function render(md: string) {
 
 export default function LaunchQuestionsPage() {
   if (legalComplete) notFound();
-  const md = readFileSync(path.join(process.cwd(), "docs/launch-questions.md"), "utf8");
+  // A missing file must not fail the whole build: the page just 404s.
+  let md: string;
+  try {
+    md = readFileSync(path.join(process.cwd(), "docs/launch-questions.md"), "utf8");
+  } catch {
+    notFound();
+  }
   return (
     <Container className="max-w-[760px] py-16 sm:py-20">
       <div className="flex flex-col gap-5 text-[17px] leading-relaxed text-ink-soft">{render(md)}</div>
