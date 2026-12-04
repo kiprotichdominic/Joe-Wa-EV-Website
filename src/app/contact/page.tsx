@@ -51,10 +51,14 @@ export default function ContactPage() {
         <span className="flex items-center gap-2"><Clock className="size-5 text-forest" aria-hidden />{site.hours}</span>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        <Link href="/lease-a-vehicle#apply" className="group flex items-center justify-between gap-4 rounded-3xl bg-night p-8 text-white">
-          <span><span className="block text-sm text-on-night">Want to drive?</span><span className="display text-3xl">Apply to drive</span></span>
+      <div className="grid gap-5 lg:grid-cols-3">
+        <Link href="/lease-to-own#apply" className="group flex items-center justify-between gap-4 rounded-3xl bg-night p-8 text-white">
+          <span><span className="block text-sm text-on-night">Want to own your car?</span><span className="display text-3xl">Lease to own</span></span>
           <ArrowRight className="size-6 text-volt transition-transform group-hover:translate-x-1" aria-hidden />
+        </Link>
+        <Link href="/lease-a-vehicle#apply" className="group flex items-center justify-between gap-4 rounded-3xl border border-line bg-white p-8">
+          <span><span className="block text-sm text-muted">Want to drive?</span><span className="display text-3xl">Apply to drive</span></span>
+          <ArrowRight className="size-6 text-forest transition-transform group-hover:translate-x-1" aria-hidden />
         </Link>
         <Link href="/invest#register" className="group flex items-center justify-between gap-4 rounded-3xl border border-line bg-white p-8">
           <span><span className="block text-sm text-muted">Want to invest?</span><span className="display text-3xl">Register interest</span></span>

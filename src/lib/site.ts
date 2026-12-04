@@ -64,8 +64,8 @@ export const partner = {
 export const whatsappLink = (text: string) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
-  { href: "/lease-a-vehicle", label: "Lease a vehicle" },
   { href: "/lease-to-own", label: "Lease to own" },
+  { href: "/lease-a-vehicle", label: "Lease a vehicle" },
   { href: "/invest", label: "Invest" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/about", label: "About" },

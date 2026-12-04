@@ -94,14 +94,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div aria-hidden className="@container mt-16 border-y border-white/10 py-10 sm:py-14 select-none">
-          <p className="display flex items-baseline justify-center leading-[0.8] whitespace-nowrap text-[25cqw] text-white/[0.07] uppercase">
-            Joe Wa EV
-            <span className="ml-[0.04em] inline-block size-[0.17em] rounded-[0.03em] bg-volt" />
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-4 pt-6 text-sm text-on-night-soft lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-on-night-soft lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-1 sm:flex-row sm:gap-4">
             <span>© {new Date().getFullYear()} Joe Wa EV. All rights reserved.</span>
             <span>Your data is handled under the Kenya Data Protection Act, 2019.</span>
