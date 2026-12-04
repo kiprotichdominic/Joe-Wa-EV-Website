@@ -49,7 +49,7 @@ export const legal: {
   odpcNumber: null,
   customerRetentionYears: null,
   pricesIncludeVat: null,
-  updated: "29 November 2026",
+  updated: "1 December 2026",
 };
 
 export const legalComplete = Object.values(legal).every((v) => v !== null);

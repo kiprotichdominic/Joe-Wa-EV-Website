@@ -76,7 +76,15 @@ export default function TermsPage() {
       <h2>Our content and other brands</h2>
       <p>
         The text, videos, photos and logo on this site belong to Joe Wa EV or are used with permission. Do not copy them for commercial use without
-        asking us. Uber, Bolt, Henrey, M-Pesa and {partner.name} are the names and marks of their owners. We mention them to describe our services, not
+        asking us. The design and layout of this site are ours too.
+      </p>
+      <p>
+        You may not scrape, crawl or copy this site with automated tools, or use its text, images, videos or design to train, prompt or build AI
+        models, or to make a copy or close imitation of the site, without our written permission. This applies to people and to automated systems
+        acting for them. Ordinary search engines may index the site to show it in search results.
+      </p>
+      <p>
+        Uber, Bolt, Henrey, M-Pesa and {partner.name} are the names and marks of their owners. We mention them to describe our services, not
         to suggest that they endorse us, apart from our partnership with {partner.name}.
       </p>
 
