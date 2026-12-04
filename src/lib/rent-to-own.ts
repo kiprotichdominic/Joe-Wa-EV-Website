@@ -24,7 +24,7 @@ export const rtoPlans: Plan[] = [
   { id: "Fast", name: "Fast charger", model: "Henry 285", image: "/cars/henry-285.png", rate: 3900, deposit: 50000, charger: "Fast", rangeKm: 285 },
 ];
 
-const minRate = Math.min(...rtoPlans.map((p) => p.rate));
+export const minRate = Math.min(...rtoPlans.map((p) => p.rate));
 const minDeposit = Math.min(...rtoPlans.map((p) => p.deposit));
 
 type Info = { title: string; items: string[] };

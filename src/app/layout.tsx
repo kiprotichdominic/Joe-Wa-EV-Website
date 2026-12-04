@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
 import { LanguageProvider } from "@/components/language";
+import { PromoBubble } from "@/components/promo-bubble";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { site } from "@/lib/site";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
         </LanguageProvider>
         <Footer />
+        <PromoBubble />
         <WhatsAppButton />
         <JsonLd
           data={{

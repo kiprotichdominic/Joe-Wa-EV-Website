@@ -63,11 +63,12 @@ export const partner = {
 
 export const whatsappLink = (text: string) => `${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
-export const nav = [
-  { href: "/lease-to-own", label: "Lease to own" },
+// `badge` shows a small Volt tag next to the link (e.g. "New" on the flagship offer).
+export const nav: readonly { href: string; label: string; badge?: string }[] = [
+  { href: "/lease-to-own", label: "Lease to own", badge: "New" },
   { href: "/lease-a-vehicle", label: "Lease a vehicle" },
   { href: "/invest", label: "Invest" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-] as const;
+];

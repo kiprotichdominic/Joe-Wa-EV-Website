@@ -8,6 +8,10 @@ import { useEffect, useState } from "react";
 import { Container, Logo, buttonClass } from "@/components/ui";
 import { nav } from "@/lib/site";
 
+function NavBadge({ children }: { children: React.ReactNode }) {
+  return <span className="rounded-full bg-volt px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-wide text-night uppercase">{children}</span>;
+}
+
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -39,9 +43,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-[15px] font-medium transition-colors hover:text-volt ${active ? "text-volt" : "text-white/90"}`}
+                className={`flex items-center gap-1.5 text-[15px] font-medium transition-colors hover:text-volt ${active ? "text-volt" : "text-white/90"}`}
               >
                 {item.label}
+                {item.badge && <NavBadge>{item.badge}</NavBadge>}
               </Link>
             );
           })}
@@ -69,8 +74,9 @@ export function Header() {
         <div id="mobile-menu" className="border-t border-night-line lg:hidden">
           <Container className="flex flex-col gap-1 py-4">
             {nav.map((item) => (
-              <Link key={item.href} href={item.href} className="flex min-h-12 items-center text-lg font-medium hover:text-volt">
+              <Link key={item.href} href={item.href} className="flex min-h-12 items-center gap-2 text-lg font-medium hover:text-volt">
                 {item.label}
+                {item.badge && <NavBadge>{item.badge}</NavBadge>}
               </Link>
             ))}
             <Link href={cta.href} className={buttonClass("primary", "lg", "mt-3")}>
